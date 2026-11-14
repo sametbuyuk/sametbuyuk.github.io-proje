@@ -129,10 +129,15 @@ main {
     flex-direction: column;
     border-radius: 10px;
     box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+.icerik:hover {
+    box-shadow: 0 4px 18px 4px rgba(20, 23, 28, 0.25);
 }
 .rsm {
     width: 100%;
-    height: 260px;
+    height: 180px;
     object-fit: cover;
     object-position: center 30%;
     display: block;
@@ -142,27 +147,75 @@ main {
 }
 
 h5 {
-    margin: 10px;
+    margin: 7px 10px 4px;
     color: dimgray;
+    font-size: 14px;
 }
 .iceriktext {
-    margin: 10px;
+    margin: 4px 10px 8px;
     color: dimgray;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 .btndvm {
     display: block;
     width: fit-content;
-    min-width: 150px;
-    padding: 12px 20px;
+    min-width: 120px;
+    padding: 8px 16px;
     background-color: #fab902;
     color: white;
     text-decoration: none;
-    margin: auto 15px 15px;
+    margin: auto 12px 12px;
     border-radius: 10px;
     text-align: center;
+    font-size: 13px;
 }
 .btndvm:hover {
     opacity: 0.8;
+}
+button.btndvm {
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.haber-meta {
+    margin: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ab0126;
+}
+.haber-durum {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 48px 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.08);
+    color: #666;
+    font-size: 15px;
+    font-family: Cambria, serif;
+}
+.haber-durum::before {
+    content: "⏳";
+    font-size: 36px;
+    line-height: 1;
+}
+.haber-hata {
+    color: #a00;
+}
+.haber-hata::before {
+    content: "⚠️";
+    font-size: 36px;
+    line-height: 1;
 }
 .puan {
     width: 100%;
@@ -431,4 +484,103 @@ input[type="submit"]:hover {
 }
 input[type="submit"]:focus {
     background: red;
+}
+
+/* ---------- Haber modal overlay ---------- */
+#haber-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+#haber-overlay.acik {
+    opacity: 1;
+}
+#haber-modal {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 720px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    transform: translateY(30px);
+    transition: transform 0.3s ease;
+}
+#haber-overlay.acik #haber-modal {
+    transform: translateY(0);
+}
+#modal-kapat {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+#modal-kapat:hover,
+#modal-kapat:focus {
+    background: #ab0126;
+    outline: none;
+}
+#modal-gorsel {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+#modal-baslik {
+    margin: 18px 20px 6px;
+    font-size: 22px;
+    color: #1a1a1a;
+    text-align: left;
+}
+.modal-meta {
+    margin: 0 20px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ab0126;
+}
+.modal-icerik {
+    padding: 0 20px 24px;
+}
+.modal-paragraf {
+    font-size: 15px;
+    font-family: Cambria, serif;
+    color: #333;
+    line-height: 1.7;
+    margin: 0 0 12px;
+    text-indent: 1.2em;
+}
+.modal-alt-baslik {
+    font-size: 17px;
+    color: #ab0126;
+    margin: 20px 0 8px;
+    border-left: 4px solid #fab902;
+    padding-left: 10px;
+}
+/* Scroll kilidi: modal açıkken sayfa arkasını kaydırmayı engelle */
+body.modal-aktif {
+    overflow: hidden;
 }
