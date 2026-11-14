@@ -1,0 +1,14 @@
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör
+.vscode/
+.idea/
+
+# Teslim dosyası
+*.zip
+
+# CEN303 proje raporu (repoya konmaz)
+CEN303*.pdf

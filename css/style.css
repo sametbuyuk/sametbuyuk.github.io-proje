@@ -1,0 +1,434 @@
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #dbdbdb;
+    font-family: monospace;
+}
+#social {
+    background-color: #ab0126;
+    color: white;
+    height: 55px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 18px;
+    text-align: right;
+    padding: 15px;
+}
+#bslk {
+    float: left;
+    letter-spacing: 2px;
+}
+#social > i {
+    margin-right: 15px;
+}
+#arama {
+    width: 80px;
+    height: 20px;
+    background: transparent;
+    color: #f1f1f1;
+    text-decoration: underline;
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    font-size: 15px;
+    display: none;
+}
+
+#container {
+    width: 80%;
+    margin: auto;
+    height: auto;
+}
+header {
+    width: 100%;
+    height: 180px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    position: relative;
+    font-size: 30px;
+    color: white;
+    background: #000;
+    margin-bottom: 5px;
+}
+#bnnr {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    opacity: 0.9;
+}
+/*#cntr{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-65%,-50%);
+    font-size: 20px;
+}*/
+section {
+    width: 100%;
+    height: auto;
+    background-color: #f1f1f1;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    margin-top: 15px;
+    overflow: auto;
+}
+nav {
+    width: 20%;
+    float: left;
+    margin-top: 10px;
+    height: auto;
+}
+nav ul {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+nav li a {
+    height: 50px;
+    line-height: 50px;
+    text-decoration: none;
+    color: #000;
+    border-bottom: 1px solid #b4b4b4;
+    padding-left: 20px;
+    display: block;
+    transition: all ease 0.5s;
+}
+nav li a:hover {
+    color: white;
+    background-color: #ab0126;
+}
+i {
+    margin-right: 10px;
+}
+main {
+    float: left;
+    height: auto;
+    width: 80%;
+    padding: 10px;
+}
+.haber-listesi {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    align-content: start;
+}
+.icerik {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+}
+.rsm {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transition: opacity 0.8s;
+}
+
+h5 {
+    margin: 10px;
+    color: dimgray;
+}
+.iceriktext {
+    margin: 10px;
+    color: dimgray;
+}
+.btndvm {
+    display: block;
+    width: fit-content;
+    min-width: 150px;
+    padding: 12px 20px;
+    background-color: #fab902;
+    color: white;
+    text-decoration: none;
+    margin: auto 15px 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+.btndvm:hover {
+    opacity: 0.8;
+}
+.puan {
+    width: 100%;
+    height: 550px;
+    margin-top: 50px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 3px;
+    box-shadow: 1px 1px 3px #ccc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+}
+footer {
+    width: 100%;
+    height: 75px;
+    background-color: #ab0126;
+    color: white;
+    line-height: 75px;
+    text-align: center;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+}
+
+/*tarihçe*/
+#hkkmzdrsm {
+    width: 300px;
+    height: 300px;
+    float: left;
+    border-radius: 10px;
+    margin: 25px;
+    margin-bottom: 10px;
+    transition: opacity 0.9s;
+}
+
+.hkkmzdyz {
+    margin-right: 15px;
+    font-size: 15px;
+    font-family: Cambria;
+    text-indent: 20px;
+    color: #494949;
+}
+.topbtn {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background: #fab902;
+    bottom: 40px;
+    right: 50px;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    line-height: 50px;
+    color: white;
+}
+
+/*Galeri*/
+.galrsm {
+    width: 30%;
+    height: 200px;
+    border-radius: 5px;
+    opacity: 0.8;
+    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    margin: 10px;
+    transition: opacity 0.9s;
+    object-fit: cover;
+}
+.galrsm:hover {
+    opacity: 1;
+    border: 5px solid white;
+    cursor: pointer;
+}
+.link:link {
+    text-decoration: none;
+}
+
+/*İletisim*/
+.sctn {
+    width: 98%;
+    height: auto;
+    margin: auto;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f2f2f2;
+}
+section::-webkit-scrollbar {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+}
+.form {
+    width: 98%;
+    float: left;
+    height: 380px;
+    border: 1px solid #d8d8d8;
+    margin-right: 10px;
+    padding: 10px;
+}
+.col25 {
+    width: 25%;
+    float: left;
+    margin-top: 6px;
+}
+.col75 {
+    width: 75%;
+    float: left;
+    margin-top: 6px;
+}
+label {
+    padding: 12px 12px 12px 0;
+    display: inline-block;
+}
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+textarea {
+    resize: none;
+}
+.row::after {
+    content: "";
+    clear: both;
+    display: block;
+}
+input[type="submit"] {
+    background-color: #4caf50;
+    color: white;
+    float: right;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+}
+.adres {
+    width: 49%;
+    float: right;
+    height: 380px;
+    border: 1px solid #d8d8d8;
+    padding: 10px;
+}
+h2 {
+    text-align: center;
+    height: 40px;
+}
+.spn {
+    text-align: center;
+    display: block;
+    font-family: Calibri;
+    margin: 10px;
+    letter-spacing: 1.5px;
+}
+
+/*Kadromuz*/
+.oyuncu {
+    background-color: #dbdbdb;
+    width: 23%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    float: left;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 40px;
+    transition: 1.2s;
+}
+.oyuncu img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid #ecf0fc;
+}
+.oyuncu h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem 0;
+    color: #fab902;
+    font-family:
+        "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva,
+        Verdana, sans-serif;
+}
+
+.oyuncu .bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-height: 70px;
+    overflow: hidden;
+    transition:
+        max-height 0.6s,
+        opacity 0.6s,
+        visibility 0.6s;
+}
+.bar .btn {
+    width: 33%;
+    height: 50px;
+    cursor: pointer;
+    background-color: #fff;
+    padding: 10px 0;
+    border-radius: 30px;
+    border: 1px solid #c2cdef;
+    color: #120c35;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+.btn img {
+    width: 100%;
+}
+.btn i {
+    margin-left: 10px;
+}
+
+/* ---------- Etkileşim durumları (hover, focus, sınıfla açılıp kapanma) ---------- */
+#social > i:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+#arama:focus {
+    outline: none;
+}
+#arama.acik {
+    display: inline-block;
+    animation: belir 0.6s;
+}
+@keyframes belir {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.rsm:hover,
+#hkkmzdrsm:hover {
+    opacity: 0.8;
+}
+.topbtn i {
+    margin-left: 10px;
+}
+.oyuncu:hover {
+    background-color: #ab0126;
+}
+.oyuncu .bar.gizli {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+input[type="text"].doldu,
+textarea.doldu {
+    border: 1px solid #fab902;
+}
+input[type="submit"]:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+input[type="submit"]:focus {
+    background: red;
+}
