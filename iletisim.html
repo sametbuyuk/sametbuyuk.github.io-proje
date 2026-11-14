@@ -16,22 +16,25 @@
     <body>
         <div id="social">
             <span id="bslk">Galatasaray </span>
-
             <input type="text" name="" id="arama" />
             <i class="fas fa-search"></i>
             <i class="fab fa-facebook"></i>
             <i class="fab fa-instagram"></i>
             <i class="fab fa-twitter"></i>
             <i class="fab fa-google"></i>
+            <button id="tema-btn" aria-label="Karanlık/Aydınlık mod" title="Temayı değiştir">🌙</button>
         </div>
         <div id="container">
             <header>
-                <img id="bnnr" src="img/banner.jpg" alt="" />
+                <img id="bnnr" src="img/banner.jpg" alt="Galatasaray stadyumu banner görseli" />
             </header>
 
             <section>
                 <nav>
-                    <ul>
+                    <button id="hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul id="nav-menu">
                         <li>
                             <a href="index.html"><i class="fas fa-home"></i>Anasayfa</a>
                         </li>
@@ -48,20 +51,23 @@
                             <a href="tarihce.html"><i class="fas fa-history"></i>Tarihçe</a>
                         </li>
                     </ul>
-
                     <div class="puan" id="puan-durumu">Puan durumu burada gösterilecek</div>
                 </nav>
 
                 <main>
                     <section class="sctn">
-                        <form id="iletisim-formu" method="GET" action="">
+                        <div id="form-basari" class="form-basari gizli" role="alert" aria-live="polite"></div>
+
+                        <form id="iletisim-formu" method="POST" action="#" novalidate>
                             <div class="form">
+
                                 <div class="row">
                                     <div class="col25">
                                         <label for="ad">Adınız</label>
                                     </div>
                                     <div class="col75">
-                                        <input type="text" id="ad" name="ad" />
+                                        <input type="text" id="ad" name="ad" required minlength="2" />
+                                        <span class="alan-hata" id="hata-ad" role="alert"></span>
                                     </div>
                                 </div>
 
@@ -70,7 +76,18 @@
                                         <label for="soyad">Soyadınız</label>
                                     </div>
                                     <div class="col75">
-                                        <input type="text" id="soyad" name="soyad" />
+                                        <input type="text" id="soyad" name="soyad" required minlength="2" />
+                                        <span class="alan-hata" id="hata-soyad" role="alert"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col25">
+                                        <label for="eposta">E-posta</label>
+                                    </div>
+                                    <div class="col75">
+                                        <input type="email" id="eposta" name="eposta" required />
+                                        <span class="alan-hata" id="hata-eposta" role="alert"></span>
                                     </div>
                                 </div>
 
@@ -79,26 +96,22 @@
                                         <label for="mesaj">Mesaj</label>
                                     </div>
                                     <div class="col75">
-                                        <textarea
-                                            name="mesaj"
-                                            cols="30"
-                                            rows="10"
-                                            id="mesaj"
-                                        ></textarea>
+                                        <textarea name="mesaj" id="mesaj" rows="10" required minlength="10"></textarea>
+                                        <span class="alan-hata" id="hata-mesaj" role="alert"></span>
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <input type="submit" id="btn" value="Gönder" />
                                 </div>
+
                             </div>
                         </form>
-
                         <a class="topbtn" href="#"><i class="fas fa-arrow-up"></i></a>
                     </section>
                 </main>
             </section>
-            <footer>Tüm hakları saklıdır &copy; | 2022</footer>
+            <footer>Tüm hakları saklıdır &copy; | 2026</footer>
         </div>
     </body>
 </html>

@@ -14,6 +14,26 @@ function aramaKutusunuAyarla() {
     });
 }
 
+/* ---------- Hamburger: mobil menü aç/kapat ---------- */
+function hamburgerMenusunuAyarla() {
+    const btn = document.getElementById("hamburger");
+    const menu = document.getElementById("nav-menu");
+    if (!btn || !menu) return;
+
+    btn.addEventListener("click", function () {
+        const acik = menu.classList.toggle("nav-acik");
+        btn.setAttribute("aria-expanded", String(acik));
+    });
+
+    /* Menü dışına tıklayınca kapat */
+    document.addEventListener("click", function (e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.remove("nav-acik");
+            btn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
 /* ---------- Kadromuz: oyuncu isimlerine tıklayınca bilgi çubuklarını aç/kapat ---------- */
 function oyuncuBilgileriniAyarla() {
     const isimler = document.querySelectorAll(".oyuncu h2");
@@ -30,55 +50,101 @@ function oyuncuBilgileriniAyarla() {
 }
 
 /* ---------- İletişim: form alanları ve gönderim ---------- */
-const ALAN_ETIKETLERI = {
-    ad: "adınızı",
-    soyad: "soyadınızı",
-    mesaj: "mesajınızı",
+
+/* Her alanın doğrulama kuralları */
+const ALAN_KURALLARI = {
+    ad:     { etiket: "Ad",     min: 2  },
+    soyad:  { etiket: "Soyad",  min: 2  },
+    eposta: { etiket: "E-posta", eposta: true },
+    mesaj:  { etiket: "Mesaj",  min: 10 },
 };
 
-function eksikAlanlariBul(form) {
-    return Object.keys(ALAN_ETIKETLERI).filter(function (alanAdi) {
-        return form.elements[alanAdi].value.trim() === "";
-    });
+function hataMesajiniGoster(alanAdi, mesaj) {
+    const span = document.getElementById("hata-" + alanAdi);
+    const alan = document.getElementById(alanAdi);
+    if (!span || !alan) return;
+    span.textContent = mesaj;
+    span.classList.toggle("goster", mesaj !== "");
+    alan.classList.toggle("alan-gecersiz", mesaj !== "");
+    alan.classList.toggle("alan-gecerli", mesaj === "");
+}
+
+function alaniDogrula(alanAdi) {
+    const kural = ALAN_KURALLARI[alanAdi];
+    const alan = document.getElementById(alanAdi);
+    if (!kural || !alan) return true;
+
+    const deger = alan.value.trim();
+
+    if (deger === "") {
+        hataMesajiniGoster(alanAdi, kural.etiket + " alanı zorunludur.");
+        return false;
+    }
+    if (kural.eposta) {
+        const epRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!epRegex.test(deger)) {
+            hataMesajiniGoster(alanAdi, "Geçerli bir e-posta adresi giriniz.");
+            return false;
+        }
+    }
+    if (kural.min && deger.length < kural.min) {
+        hataMesajiniGoster(alanAdi, kural.etiket + " en az " + kural.min + " karakter olmalıdır.");
+        return false;
+    }
+    hataMesajiniGoster(alanAdi, "");
+    return true;
 }
 
 function iletisimFormunuAyarla() {
     const form = document.getElementById("iletisim-formu");
     if (!form) return;
 
-    // Alandan çıkılınca kenarlık rengini değiştir
-    form.querySelectorAll("input[type=text], textarea").forEach(function (alan) {
+    /* Alandan çıkılınca o alanı doğrula (blur) */
+    Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
+        const alan = document.getElementById(alanAdi);
+        if (!alan) return;
         alan.addEventListener("blur", function () {
-            alan.classList.add("doldu");
+            alaniDogrula(alanAdi);
+        });
+        /* Kullanıcı yazmaya başlayınca hata varsa canlı temizle */
+        alan.addEventListener("input", function () {
+            if (alan.classList.contains("alan-gecersiz")) {
+                alaniDogrula(alanAdi);
+            }
         });
     });
 
     form.addEventListener("submit", function (olay) {
         olay.preventDefault();
 
-        const eksikler = eksikAlanlariBul(form);
-        if (eksikler.length === Object.keys(ALAN_ETIKETLERI).length) {
-            window.alert("Hiçbir şey girmediniz");
-        } else if (eksikler.length > 0) {
-            const metin = eksikler
-                .map(function (alanAdi) {
-                    return ALAN_ETIKETLERI[alanAdi];
-                })
-                .join(" ve ");
-            window.alert(metin + " giriniz");
-        } else {
-            window.alert(
-                "Sayın " +
-                    form.elements.ad.value.trim() +
-                    " " +
-                    form.elements.soyad.value.trim() +
-                    " mesajınız alınmıştır",
-            );
-            form.reset();
-            form.querySelectorAll(".doldu").forEach(function (alan) {
-                alan.classList.remove("doldu");
-            });
+        /* Tüm alanları doğrula */
+        const hepsiGecerli = Object.keys(ALAN_KURALLARI)
+            .map(alaniDogrula)
+            .every(Boolean);
+
+        if (!hepsiGecerli) return;
+
+        /* Başarı mesajı */
+        const basari = document.getElementById("form-basari");
+        if (basari) {
+            const ad = document.getElementById("ad").value.trim();
+            const soyad = document.getElementById("soyad").value.trim();
+            basari.textContent =
+                "Sayın " + ad + " " + soyad + ", mesajınız alınmıştır. En kısa sürede dönüş yapılacaktır.";
+            basari.classList.remove("gizli");
+            basari.scrollIntoView({ behavior: "smooth", block: "center" });
         }
+
+        form.reset();
+
+        /* Geçerli/geçersiz sınıflarını temizle */
+        Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
+            const alan = document.getElementById(alanAdi);
+            if (alan) {
+                alan.classList.remove("alan-gecerli", "alan-gecersiz");
+            }
+            hataMesajiniGoster(alanAdi, "");
+        });
     });
 }
 
@@ -310,8 +376,29 @@ function haberAc(id) {
     modalAc(haber);
 }
 
+/* ---------- Tema: karanlık/aydınlık mod — localStorage ile sakla ---------- */
+function temayiAyarla() {
+    const btn = document.getElementById("tema-btn");
+    if (!btn) return;
+
+    /* Sayfa yüklenince kayıtlı temayı uygula */
+    const kayitliTema = localStorage.getItem("tema");
+    if (kayitliTema === "karanlik") {
+        document.body.classList.add("karanlik-mod");
+        btn.textContent = "☀️";
+    }
+
+    btn.addEventListener("click", function () {
+        const karanlikMi = document.body.classList.toggle("karanlik-mod");
+        btn.textContent = karanlikMi ? "☀️" : "🌙";
+        localStorage.setItem("tema", karanlikMi ? "karanlik" : "aydinlik");
+    });
+}
+
 /* ---------- Başlat ---------- */
 aramaKutusunuAyarla();
+hamburgerMenusunuAyarla();
+temayiAyarla();
 oyuncuBilgileriniAyarla();
 iletisimFormunuAyarla();
 haberleriYukle();

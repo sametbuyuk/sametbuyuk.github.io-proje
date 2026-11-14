@@ -23,6 +23,7 @@
             <i class="fab fa-instagram"></i>
             <i class="fab fa-twitter"></i>
             <i class="fab fa-google"></i>
+            <button id="tema-btn" aria-label="Karanlık/Aydınlık mod" title="Temayı değiştir">🌙</button>
         </div>
         <div id="container">
             <header>
@@ -31,7 +32,10 @@
 
             <section>
                 <nav>
-                    <ul>
+                    <button id="hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul id="nav-menu">
                         <li>
                             <a href="index.html"><i class="fas fa-home"></i>Anasayfa</a>
                         </li>
@@ -50,7 +54,7 @@
                     </ul>
                     <div class="puan" id="puan-durumu">Puan durumu burada gösterilecek</div>
                 </nav>
-                <main>
+                <main class="galeri-listesi">
                     <a class="link" href="img/haberler/haber-1.jpg">
                         <img src="img/haberler/haber-1.jpg" alt="" class="galrsm" />
                     </a>

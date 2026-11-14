@@ -1,29 +1,45 @@
 * {
     box-sizing: border-box;
 }
+
+/* ---------- CSS Değişkenleri ---------- */
+:root {
+    --renk-kirmizi: #ab0126;
+    --renk-sari: #fab902;
+    --renk-arka: #dbdbdb;
+    --renk-beyaz: #f1f1f1;
+    --renk-yazi: #494949;
+    --renk-golge: rgba(20, 23, 28, 0.15);
+    --yari-cerceve: 10px;
+    --gecis: 0.3s ease;
+}
+
 html {
     scroll-behavior: smooth;
 }
 body {
     margin: 0;
     padding: 0;
-    background-color: #dbdbdb;
+    background-color: var(--renk-arka);
     font-family: monospace;
 }
 #social {
-    background-color: #ab0126;
+    background-color: var(--renk-kirmizi);
     color: white;
     height: 55px;
     width: 100%;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 50;
     font-size: 18px;
-    text-align: right;
-    padding: 15px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
 }
 #bslk {
-    float: left;
+    margin-right: auto;
     letter-spacing: 2px;
 }
 #social > i {
@@ -52,15 +68,16 @@ header {
     border-bottom-right-radius: 10px;
     box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
     position: relative;
-    font-size: 30px;
     color: white;
     background: #000;
     margin-bottom: 5px;
+    overflow: hidden;
 }
 #bnnr {
     width: 100%;
-    height: 180px;
+    height: 100%;
     object-fit: cover;
+    object-position: center center;
     display: block;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -76,24 +93,25 @@ header {
 section {
     width: 100%;
     height: auto;
-    background-color: #f1f1f1;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    background-color: var(--renk-beyaz);
+    border-top-left-radius: var(--yari-cerceve);
+    border-top-right-radius: var(--yari-cerceve);
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
     margin-top: 15px;
-    overflow: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
 }
 nav {
-    width: 20%;
-    float: left;
+    width: 220px;
+    flex-shrink: 0;
     margin-top: 10px;
-    height: auto;
 }
 nav ul {
-    width: auto;
+    width: 100%;
     margin: 0;
     padding: 0;
-    height: 100%;
+    list-style: none;
 }
 nav li a {
     height: 50px;
@@ -107,21 +125,21 @@ nav li a {
 }
 nav li a:hover {
     color: white;
-    background-color: #ab0126;
+    background-color: var(--renk-kirmizi);
 }
 i {
     margin-right: 10px;
 }
 main {
-    float: left;
-    height: auto;
-    width: 80%;
-    padding: 10px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 20px 10px 10px;
 }
 .haber-listesi {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 40%));
+    justify-content: center;
+    gap: 30px;
     align-content: start;
 }
 .icerik {
@@ -165,11 +183,11 @@ h5 {
     width: fit-content;
     min-width: 120px;
     padding: 8px 16px;
-    background-color: #fab902;
+    background-color: var(--renk-sari);
     color: white;
     text-decoration: none;
     margin: auto 12px 12px;
-    border-radius: 10px;
+    border-radius: var(--yari-cerceve);
     text-align: center;
     font-size: 13px;
 }
@@ -186,7 +204,7 @@ button.btndvm {
     margin: 0 10px;
     font-size: 13px;
     font-weight: 600;
-    color: #ab0126;
+    color: var(--renk-kirmizi);
 }
 .haber-durum {
     grid-column: 1 / -1;
@@ -237,11 +255,11 @@ button.btndvm {
 footer {
     width: 100%;
     height: 75px;
-    background-color: #ab0126;
+    background-color: var(--renk-kirmizi);
     color: white;
     line-height: 75px;
     text-align: center;
-    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
 }
 
 /*tarihçe*/
@@ -266,7 +284,7 @@ footer {
     position: fixed;
     width: 50px;
     height: 50px;
-    background: #fab902;
+    background: var(--renk-sari);
     bottom: 40px;
     right: 50px;
     border-radius: 5px;
@@ -274,18 +292,26 @@ footer {
     text-align: center;
     line-height: 50px;
     color: white;
+    z-index: 40;
 }
 
-/*Galeri*/
+/* Galeri */
+.galeri-listesi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px;
+}
 .galrsm {
-    width: 30%;
-    height: 200px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 220px;
     border-radius: 5px;
     opacity: 0.8;
-    box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.15);
-    margin: 10px;
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
     transition: opacity 0.9s;
     object-fit: cover;
+    display: block;
 }
 .galrsm:hover {
     opacity: 1;
@@ -298,69 +324,83 @@ footer {
 
 /*İletisim*/
 .sctn {
-    width: 98%;
+    width: 100%;
     height: auto;
-    margin: auto;
+    margin: 0;
     margin-top: 10px;
-    padding: 10px;
+    padding: 0;
     background-color: #f2f2f2;
+    box-sizing: border-box;
 }
 section::-webkit-scrollbar {
     display: none;
-    visibility: hidden;
-    opacity: 0;
 }
 .form {
-    width: 98%;
-    float: left;
-    height: 380px;
+    width: 100%;
+    height: auto;
     border: 1px solid #d8d8d8;
-    margin-right: 10px;
-    padding: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+}
+#iletisim-formu {
+    width: 100%;
 }
 .col25 {
-    width: 25%;
-    float: left;
-    margin-top: 6px;
+    width: 22%;
+    flex-shrink: 0;
+    padding-top: 6px;
 }
 .col75 {
-    width: 75%;
-    float: left;
-    margin-top: 6px;
+    flex: 1;
+    min-width: 0;
+    padding-top: 6px;
+    width: 100%;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.row::after {
+    content: none;
 }
 label {
     padding: 12px 12px 12px 0;
     display: inline-block;
 }
 input[type="text"],
+input[type="email"],
 textarea {
+    display: block;
     width: 100%;
     padding: 12px;
     border: 2px solid #ccc;
     border-radius: 4px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #fab902;
+    box-shadow: 0 0 0 3px rgba(250, 185, 2, 0.15);
 }
 textarea {
     resize: none;
 }
-.row::after {
-    content: "";
-    clear: both;
-    display: block;
-}
 input[type="submit"] {
     background-color: #4caf50;
     color: white;
-    float: right;
+    display: block;
+    margin-left: auto;
     padding: 12px 20px;
     border: none;
     border-radius: 4px;
-}
-.adres {
-    width: 49%;
-    float: right;
-    height: 380px;
-    border: 1px solid #d8d8d8;
-    padding: 10px;
 }
 h2 {
     text-align: center;
@@ -374,20 +414,22 @@ h2 {
     letter-spacing: 1.5px;
 }
 
-/*Kadromuz*/
+/* Kadromuz */
+.kadro-listesi {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    align-items: start;
+}
 .oyuncu {
-    background-color: #dbdbdb;
-    width: 23%;
-    margin: 0 auto;
+    background-color: var(--renk-arka);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    float: left;
     padding: 10px;
-    margin: 5px;
     border-radius: 40px;
-    transition: 1.2s;
+    transition: background-color 1.2s;
 }
 .oyuncu img {
     width: 120px;
@@ -467,16 +509,12 @@ h2 {
     margin-left: 10px;
 }
 .oyuncu:hover {
-    background-color: #ab0126;
+    background-color: var(--renk-kirmizi);
 }
 .oyuncu .bar.gizli {
     max-height: 0;
     opacity: 0;
     visibility: hidden;
-}
-input[type="text"].doldu,
-textarea.doldu {
-    border: 1px solid #fab902;
 }
 input[type="submit"]:hover {
     opacity: 0.8;
@@ -484,6 +522,56 @@ input[type="submit"]:hover {
 }
 input[type="submit"]:focus {
     background: red;
+}
+
+/* ---------- İletişim formu: inline doğrulama ---------- */
+.form-baslik {
+    text-align: left;
+    margin: 0 0 16px;
+    font-size: 20px;
+    color: #1a1a1a;
+    height: auto;
+}
+.zorunlu {
+    color: #ab0126;
+    font-weight: 700;
+}
+.zorunlu-aciklama {
+    font-size: 12px;
+    color: #888;
+    margin: 6px 0;
+    line-height: 1.4;
+}
+.alan-hata {
+    display: none;
+    font-size: 12px;
+    color: #c00;
+    margin-top: 4px;
+    padding-left: 2px;
+}
+.alan-hata.goster {
+    display: block;
+}
+.alan-gecersiz {
+    border-color: #c00 !important;
+    box-shadow: 0 0 0 3px rgba(200, 0, 0, 0.1) !important;
+}
+.alan-gecerli {
+    border-color: #2e7d32 !important;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1) !important;
+}
+.form-basari {
+    background: #e8f5e9;
+    border: 1px solid #2e7d32;
+    border-radius: 6px;
+    color: #1b5e20;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.form-basari.gizli {
+    display: none;
 }
 
 /* ---------- Haber modal overlay ---------- */
@@ -499,6 +587,7 @@ input[type="submit"]:focus {
     align-items: flex-start;
     padding: 40px 20px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -560,7 +649,7 @@ input[type="submit"]:focus {
     margin: 0 20px 14px;
     font-size: 13px;
     font-weight: 600;
-    color: #ab0126;
+    color: var(--renk-kirmizi);
 }
 .modal-icerik {
     padding: 0 20px 24px;
@@ -575,12 +664,257 @@ input[type="submit"]:focus {
 }
 .modal-alt-baslik {
     font-size: 17px;
-    color: #ab0126;
+    color: var(--renk-kirmizi);
     margin: 20px 0 8px;
-    border-left: 4px solid #fab902;
+    border-left: 4px solid var(--renk-sari);
     padding-left: 10px;
 }
 /* Scroll kilidi: modal açıkken sayfa arkasını kaydırmayı engelle */
 body.modal-aktif {
     overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+/* ============================================================
+   Hamburger butonu — masaüstünde gizli
+   ============================================================ */
+#hamburger {
+    display: none;
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--renk-kirmizi);
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+#hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+/* ============================================================
+   Medya sorgusu 1 — Tablet (max-width: 992px)
+   Menü üste çıkar, yatay şerit olur
+   ============================================================ */
+@media (max-width: 950px) {
+    #container {
+        width: 94%;
+    }
+
+    section {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;
+        flex-shrink: unset;
+        margin-top: 0;
+        border-bottom: 2px solid var(--renk-kirmizi);
+        background-color: var(--renk-sari);
+    }
+
+    #nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    #nav-menu li {
+        flex: 1 1 auto;
+        text-align: center;
+        list-style: none;
+    }
+
+    #nav-menu li a {
+        padding: 0 14px;
+        border-bottom: none;
+        border-right: 1px solid rgba(0,0,0,0.1);
+        justify-content: center;
+    }
+
+    .puan {
+        height: auto;
+        margin-top: 0;
+        padding: 8px;
+        min-height: 60px;
+    }
+
+    main {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Tablet'te haber kutuları tam genişlik 2'li */
+    .haber-listesi {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: stretch;
+    }
+
+    .kadro-listesi {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #hkkmzdrsm {
+        width: 220px;
+        height: 220px;
+    }
+
+    /* Galeri tabletde 2'li, görsel ayarı masaüstüyle aynı */
+    .galeri-listesi {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header,
+    #bnnr {
+        height: 150px;
+    }
+}
+
+/* ============================================================
+   Medya sorgusu 2 — Telefon (max-width: 600px)
+   Üstte açılıp kapanan yatay menü
+   ============================================================ */
+@media (max-width: 600px) {
+    #container {
+        width: 100%;
+    }
+
+    #social {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    header,
+    #bnnr {
+        height: 110px;
+    }
+
+    #hamburger {
+        display: flex;
+    }
+
+    /* Telefonda da sarı arka plan */
+    nav {
+        background-color: var(--renk-sari);
+    }
+
+    #nav-menu {
+        display: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        background-color: var(--renk-beyaz);
+        border-top: 1px solid #ddd;
+        margin: 0;
+        padding: 0;
+    }
+
+    #nav-menu.nav-acik {
+        display: flex;
+    }
+
+    #nav-menu li {
+        flex: 1 1 33.33%;
+        list-style: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    #nav-menu li a {
+        height: 44px;
+        line-height: 44px;
+        font-size: 13px;
+        padding: 0 8px;
+        text-align: center;
+        border-right: none;
+        justify-content: center;
+    }
+
+    #nav-menu li a i {
+        display: none;
+    }
+
+    .puan {
+        display: none;
+    }
+
+    main {
+        width: 100%;
+        padding: 8px;
+    }
+
+    .haber-listesi {
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+    }
+
+    .rsm {
+        height: 180px;
+    }
+
+    .kadro-listesi {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeri-listesi {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .galrsm {
+        max-height: 160px;
+    }
+
+    #hkkmzdrsm {
+        width: 100%;
+        height: 180px;
+        float: none;
+        margin: 0 0 12px;
+    }
+
+    /* Form sütunları dikey */
+    .row {
+        flex-direction: column;
+        gap: 2px;
+    }
+    .col25,
+    .col75 {
+        width: 100%;
+        flex-shrink: unset;
+        padding-top: 2px;
+    }
+    .sctn {
+        padding: 6px;
+    }
+
+    #haber-overlay {
+        padding: 60px 0 0 0;
+        align-items: flex-end;
+        overflow-y: auto;
+    }
+    #haber-modal {
+        border-radius: 16px 16px 0 0;
+        max-width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    #modal-gorsel {
+        height: 180px;
+    }
+
+    .topbtn {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        bottom: 16px;
+        right: 16px;
+    }
 }
