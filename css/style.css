@@ -16,6 +16,8 @@
 
 html {
     scroll-behavior: smooth;
+    /* Kaydırma çubuğu alanını hep ayır: modal açılıp çubuk gizlenince sayfa sağa kaymasın */
+    scrollbar-gutter: stable;
 }
 body {
     margin: 0;
@@ -708,8 +710,6 @@ input[type="submit"]:focus {
 /* Scroll kilidi: modal açıkken sayfa arkasını kaydırmayı engelle */
 body.modal-aktif {
     overflow: hidden;
-    position: fixed;
-    width: 100%;
 }
 
 /* ---------- Oyuncu modal overlay ---------- */
