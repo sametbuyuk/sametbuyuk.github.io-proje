@@ -10,7 +10,164 @@ function aramaKutusunuAyarla() {
     if (!aramaIkonu || !aramaKutusu) return;
 
     aramaIkonu.addEventListener("click", function () {
-        aramaKutusu.classList.toggle("acik");
+        const acildi = aramaKutusu.classList.toggle("acik");
+        if (acildi) {
+            aramaKutusu.focus();
+        } else {
+            aramaKutusu.value = "";
+            aramaSonuclariniKapat();
+        }
+    });
+}
+
+/* ---------- Arama / filtreleme ---------- */
+function aramaSonuclariniOlustur() {
+    let dropdown = document.getElementById("arama-sonuc");
+    if (dropdown) return dropdown;
+
+    dropdown = document.createElement("div");
+    dropdown.id = "arama-sonuc";
+    dropdown.setAttribute("role", "listbox");
+    dropdown.setAttribute("aria-label", "Arama sonuçları");
+
+    /* #social'ın hemen ardına ekle */
+    const social = document.getElementById("social");
+    if (social && social.parentNode) {
+        social.parentNode.insertBefore(dropdown, social.nextSibling);
+    } else {
+        document.body.appendChild(dropdown);
+    }
+    return dropdown;
+}
+
+function aramaSonuclariniKapat() {
+    const dropdown = document.getElementById("arama-sonuc");
+    if (dropdown) {
+        dropdown.classList.remove("acik");
+        dropdown.replaceChildren();
+    }
+}
+
+function aramaYap(sorgu) {
+    const dropdown = aramaSonuclariniOlustur();
+
+    if (sorgu.length < 2) {
+        aramaSonuclariniKapat();
+        return;
+    }
+
+    const kucukSorgu = sorgu.toLowerCase();
+    const sonuclar = [];
+
+    /* Haberlerde ara */
+    HABERLER.forEach(function (haber) {
+        const baslikEslesti = haber.baslik.toLowerCase().includes(kucukSorgu);
+        const metinEslesti = (haber.paragraflar || []).some(function (p) {
+            return p.metin.toLowerCase().includes(kucukSorgu);
+        });
+        if (baslikEslesti || metinEslesti) {
+            sonuclar.push({ tur: "haber", id: haber.id, baslik: haber.baslik, gorsel: haber.gorsel });
+        }
+    });
+
+    /* Oyuncularda ara */
+    OYUNCULAR.forEach(function (oyuncu) {
+        const eslesti =
+            oyuncu.ad.toLowerCase().includes(kucukSorgu) ||
+            oyuncu.mevki.toLowerCase().includes(kucukSorgu);
+        if (eslesti) {
+            sonuclar.push({ tur: "oyuncu", id: oyuncu.id, baslik: oyuncu.ad, gorsel: oyuncu.foto });
+        }
+    });
+
+    dropdown.replaceChildren();
+
+    if (sonuclar.length === 0) {
+        const bos = document.createElement("div");
+        bos.className = "arama-bos";
+        bos.textContent = "Sonuç bulunamadı.";
+        dropdown.appendChild(bos);
+        dropdown.classList.add("acik");
+        return;
+    }
+
+    sonuclar.forEach(function (sonuc) {
+        const satir = document.createElement("div");
+        satir.className = "arama-satir";
+        satir.setAttribute("role", "option");
+        satir.tabIndex = 0;
+
+        /* Küçük görsel */
+        const gorsel = document.createElement("img");
+        gorsel.src = sonuc.gorsel;
+        gorsel.alt = "";
+        gorsel.className = "arama-gorsel";
+        satir.appendChild(gorsel);
+
+        /* Tür etiketi */
+        const etiket = document.createElement("span");
+        etiket.className = "arama-etiket arama-etiket-" + sonuc.tur;
+        etiket.textContent = sonuc.tur === "haber" ? "Haber" : "Oyuncu";
+        satir.appendChild(etiket);
+
+        /* Başlık */
+        const baslik = document.createElement("span");
+        baslik.className = "arama-baslik";
+        baslik.textContent = sonuc.baslik;
+        satir.appendChild(baslik);
+
+        /* Tıklama */
+        satir.addEventListener("click", function () {
+            aramaSonuclariniKapat();
+            const aramaKutusu = document.getElementById("arama");
+            if (aramaKutusu) {
+                aramaKutusu.value = "";
+                aramaKutusu.classList.remove("acik");
+            }
+            if (sonuc.tur === "haber") {
+                haberAc(sonuc.id);
+            } else {
+                oyuncuModalAc(sonuc.id);
+            }
+        });
+
+        satir.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                satir.click();
+            }
+        });
+
+        dropdown.appendChild(satir);
+    });
+
+    dropdown.classList.add("acik");
+}
+
+function aramaFilteresiniAyarla() {
+    const aramaKutusu = document.getElementById("arama");
+    if (!aramaKutusu) return;
+
+    aramaKutusu.addEventListener("input", function () {
+        aramaYap(aramaKutusu.value.trim());
+    });
+
+    /* Dışarı tıklayınca kapat */
+    document.addEventListener("click", function (e) {
+        const dropdown = document.getElementById("arama-sonuc");
+        if (!dropdown) return;
+        if (!aramaKutusu.contains(e.target) && !dropdown.contains(e.target)) {
+            aramaSonuclariniKapat();
+        }
+    });
+
+    /* ESC ile kapat */
+    aramaKutusu.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            aramaSonuclariniKapat();
+            aramaKutusu.classList.remove("acik");
+            aramaKutusu.value = "";
+        }
     });
 }
 
@@ -34,19 +191,221 @@ function hamburgerMenusunuAyarla() {
     });
 }
 
-/* ---------- Kadromuz: oyuncu isimlerine tıklayınca bilgi çubuklarını aç/kapat ---------- */
-function oyuncuBilgileriniAyarla() {
-    const isimler = document.querySelectorAll(".oyuncu h2");
-    const cubuklar = document.querySelectorAll(".oyuncu .bar");
-    if (isimler.length === 0) return;
+/* ---------- Kadromuz: oyuncuları JSON'dan çek, kartları oluştur, modal aç ---------- */
+let OYUNCULAR = [];
 
-    isimler.forEach(function (isim) {
-        isim.addEventListener("click", function () {
-            cubuklar.forEach(function (cubuk) {
-                cubuk.classList.toggle("gizli");
-            });
+function oyuncuKartlariniGoster(oyuncular) {
+    const liste = document.getElementById("kadro-listesi");
+    if (!liste) return;
+
+    const parca = document.createDocumentFragment();
+
+    oyuncular.forEach(function (oyuncu) {
+        const kart = document.createElement("article");
+        kart.className = "oyuncu";
+        kart.dataset.id = String(oyuncu.id);
+        kart.setAttribute("role", "button");
+        kart.setAttribute("tabindex", "0");
+        kart.setAttribute("aria-label", oyuncu.ad + " hakkında bilgi");
+
+        const foto = document.createElement("img");
+        foto.src = oyuncu.foto;
+        foto.alt = oyuncu.ad + " fotoğrafı";
+        kart.appendChild(foto);
+
+        const isim = document.createElement("h2");
+        isim.textContent = oyuncu.ad;
+        kart.appendChild(isim);
+
+        kart.addEventListener("click", function () {
+            oyuncuModalAc(oyuncu.id);
         });
+
+        kart.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                oyuncuModalAc(oyuncu.id);
+            }
+        });
+
+        parca.appendChild(kart);
     });
+
+    liste.appendChild(parca);
+}
+
+async function kadroYukle() {
+    const liste = document.getElementById("kadro-listesi");
+    const durum = document.getElementById("kadro-durum");
+    if (!liste) return;
+
+    try {
+        const yanit = await fetch("data/oyuncular.json");
+        if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+        const veri = await yanit.json();
+        OYUNCULAR = veri.oyuncular || [];
+        if (OYUNCULAR.length === 0) {
+            if (durum) durum.textContent = "Kadro verisi bulunamadı.";
+            return;
+        }
+        if (durum) durum.remove();
+        liste.setAttribute("aria-busy", "false");
+        oyuncuKartlariniGoster(OYUNCULAR);
+    } catch (hata) {
+        liste.setAttribute("aria-busy", "false");
+        if (durum) {
+            durum.textContent = "Kadro yüklenemedi. Sayfayı yenileyin.";
+            durum.classList.add("haber-hata");
+        }
+        console.error("Kadro yüklenemedi:", hata);
+    }
+}
+
+function oyuncuModalOlustur() {
+    const overlay = document.createElement("div");
+    overlay.id = "oyuncu-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Oyuncu bilgileri");
+
+    const kutu = document.createElement("div");
+    kutu.id = "oyuncu-modal";
+
+    const kapatBtn = document.createElement("button");
+    kapatBtn.id = "oyuncu-modal-kapat";
+    kapatBtn.type = "button";
+    kapatBtn.setAttribute("aria-label", "Kapat");
+    kapatBtn.textContent = "✕";
+    kapatBtn.addEventListener("click", oyuncuModalKapat);
+
+    kutu.appendChild(kapatBtn);
+    overlay.appendChild(kutu);
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) oyuncuModalKapat();
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") oyuncuModalKapat();
+    });
+
+    return { overlay, kutu };
+}
+
+function oyuncuModalDoldur(kutu, oyuncu) {
+    const kapatBtn = kutu.querySelector("#oyuncu-modal-kapat");
+    kutu.replaceChildren();
+    kutu.appendChild(kapatBtn);
+
+    /* Fotoğraf */
+    const foto = document.createElement("img");
+    foto.id = "oyuncu-modal-foto";
+    foto.src = oyuncu.foto;
+    foto.alt = oyuncu.ad + " fotoğrafı";
+    kutu.appendChild(foto);
+
+    /* Ad */
+    const isim = document.createElement("h2");
+    isim.id = "oyuncu-modal-isim";
+    isim.textContent = oyuncu.ad;
+    kutu.appendChild(isim);
+
+    /* Bilgi satırları: bayrak · ülke, yaş, mevki, forma no */
+    const bilgiler = document.createElement("div");
+    bilgiler.className = "oyuncu-modal-bilgiler";
+
+    /* Bayrak + Ülke */
+    const ulkeDiv = document.createElement("div");
+    ulkeDiv.className = "oyuncu-modal-bilgi";
+    const bayrak = document.createElement("img");
+    bayrak.src = oyuncu.bayrak;
+    bayrak.alt = oyuncu.ulke + " bayrağı";
+    bayrak.className = "oyuncu-modal-bayrak";
+    const ulkeMetin = document.createElement("span");
+    ulkeMetin.textContent = oyuncu.ulke;
+    ulkeDiv.appendChild(bayrak);
+    ulkeDiv.appendChild(ulkeMetin);
+    bilgiler.appendChild(ulkeDiv);
+
+    /* Yaş */
+    const yasDiv = document.createElement("div");
+    yasDiv.className = "oyuncu-modal-bilgi";
+    const yasIkon = document.createElement("i");
+    yasIkon.className = "fas fa-calendar";
+    const yasMetin = document.createElement("span");
+    yasMetin.textContent = oyuncu.yas + " yaş";
+    yasDiv.appendChild(yasIkon);
+    yasDiv.appendChild(yasMetin);
+    bilgiler.appendChild(yasDiv);
+
+    /* Mevki */
+    const mevkiDiv = document.createElement("div");
+    mevkiDiv.className = "oyuncu-modal-bilgi";
+    const mevkiIkon = document.createElement("i");
+    mevkiIkon.className = "fas fa-user";
+    const mevkiMetin = document.createElement("span");
+    mevkiMetin.textContent = oyuncu.mevki;
+    mevkiDiv.appendChild(mevkiIkon);
+    mevkiDiv.appendChild(mevkiMetin);
+    bilgiler.appendChild(mevkiDiv);
+
+    /* Forma no */
+    const formaDiv = document.createElement("div");
+    formaDiv.className = "oyuncu-modal-bilgi";
+    const formaIkon = document.createElement("i");
+    formaIkon.className = "fas fa-tshirt";
+    const formaMetin = document.createElement("span");
+    formaMetin.textContent = "# " + oyuncu.formaNo;
+    formaDiv.appendChild(formaIkon);
+    formaDiv.appendChild(formaMetin);
+    bilgiler.appendChild(formaDiv);
+
+    kutu.appendChild(bilgiler);
+
+    /* Özet */
+    const ozet = document.createElement("p");
+    ozet.className = "oyuncu-modal-ozet";
+    ozet.textContent = oyuncu.ozet;
+    kutu.appendChild(ozet);
+}
+
+function oyuncuModalAc(id) {
+    const oyuncu = OYUNCULAR.find(function (o) { return o.id === id; });
+    if (!oyuncu) return;
+
+    let overlay = document.getElementById("oyuncu-overlay");
+    let kutu;
+
+    if (!overlay) {
+        const elemanlar = oyuncuModalOlustur();
+        overlay = elemanlar.overlay;
+        kutu = elemanlar.kutu;
+    } else {
+        kutu = document.getElementById("oyuncu-modal");
+    }
+
+    oyuncuModalDoldur(kutu, oyuncu);
+
+    overlay.style.display = "flex";
+    requestAnimationFrame(function () {
+        overlay.classList.add("acik");
+    });
+
+    document.body.classList.add("modal-aktif");
+
+    const kapatBtn = kutu.querySelector("#oyuncu-modal-kapat");
+    if (kapatBtn) kapatBtn.focus();
+}
+
+function oyuncuModalKapat() {
+    const overlay = document.getElementById("oyuncu-overlay");
+    if (!overlay) return;
+    overlay.classList.remove("acik");
+    document.body.classList.remove("modal-aktif");
+    overlay.addEventListener("transitionend", function () {
+        overlay.style.display = "none";
+    }, { once: true });
 }
 
 /* ---------- İletişim: form alanları ve gönderim ---------- */
@@ -136,6 +495,9 @@ function iletisimFormunuAyarla() {
         }
 
         form.reset();
+
+        /* Taslağı temizle */
+        localStorage.removeItem("formTaslagi");
 
         /* Geçerli/geçersiz sınıflarını temizle */
         Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
@@ -280,7 +642,7 @@ function modalOlustur() {
 function modalDoldur(kutu, haber) {
     /* Kapat butonunu koru, geriye kalanları temizle */
     const kapatBtn = kutu.querySelector("#modal-kapat");
-    kutu.innerHTML = "";
+    kutu.replaceChildren();
     kutu.appendChild(kapatBtn);
 
     /* Görsel */
@@ -376,29 +738,55 @@ function haberAc(id) {
     modalAc(haber);
 }
 
-/* ---------- Tema: karanlık/aydınlık mod — localStorage ile sakla ---------- */
-function temayiAyarla() {
-    const btn = document.getElementById("tema-btn");
-    if (!btn) return;
+/* ---------- Form taslağı: localStorage ile kaydet/geri yükle ---------- */
+function formTaslaginiAyarla() {
+    const form = document.getElementById("iletisim-formu");
+    if (!form) return;
 
-    /* Sayfa yüklenince kayıtlı temayı uygula */
-    const kayitliTema = localStorage.getItem("tema");
-    if (kayitliTema === "karanlik") {
-        document.body.classList.add("karanlik-mod");
-        btn.textContent = "☀️";
+    const ALANLAR = ["ad", "soyad", "eposta", "mesaj"];
+    const ANAHTAR = "formTaslagi";
+
+    /* Sayfa açılınca kayıtlı taslağı geri yükle */
+    const kayitli = localStorage.getItem(ANAHTAR);
+    if (kayitli) {
+        try {
+            const veri = JSON.parse(kayitli);
+            ALANLAR.forEach(function (id) {
+                const alan = document.getElementById(id);
+                if (alan && veri[id]) {
+                    alan.value = veri[id];
+                }
+            });
+        } catch (e) {
+            localStorage.removeItem(ANAHTAR);
+        }
     }
 
-    btn.addEventListener("click", function () {
-        const karanlikMi = document.body.classList.toggle("karanlik-mod");
-        btn.textContent = karanlikMi ? "☀️" : "🌙";
-        localStorage.setItem("tema", karanlikMi ? "karanlik" : "aydinlik");
+    /* Her input olayında taslağı güncelle */
+    ALANLAR.forEach(function (id) {
+        const alan = document.getElementById(id);
+        if (!alan) return;
+        alan.addEventListener("input", function () {
+            const veri = {};
+            ALANLAR.forEach(function (k) {
+                const el = document.getElementById(k);
+                if (el) veri[k] = el.value;
+            });
+            localStorage.setItem(ANAHTAR, JSON.stringify(veri));
+        });
+    });
+
+    /* Başarılı gönderimde taslağı temizle */
+    form.addEventListener("formTemizle", function () {
+        localStorage.removeItem(ANAHTAR);
     });
 }
 
 /* ---------- Başlat ---------- */
 aramaKutusunuAyarla();
+aramaFilteresiniAyarla();
 hamburgerMenusunuAyarla();
-temayiAyarla();
-oyuncuBilgileriniAyarla();
+formTaslaginiAyarla();
 iletisimFormunuAyarla();
 haberleriYukle();
+kadroYukle();

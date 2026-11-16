@@ -430,6 +430,7 @@ h2 {
     padding: 10px;
     border-radius: 40px;
     transition: background-color 1.2s;
+    cursor: pointer;
 }
 .oyuncu img {
     width: 120px;
@@ -438,47 +439,13 @@ h2 {
     border: 1px solid #ecf0fc;
 }
 .oyuncu h2 {
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 700;
-    margin: 1rem 0 0.5rem 0;
-    color: #fab902;
-    font-family:
-        "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva,
-        Verdana, sans-serif;
-}
-
-.oyuncu .bar {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-height: 70px;
-    overflow: hidden;
-    transition:
-        max-height 0.6s,
-        opacity 0.6s,
-        visibility 0.6s;
-}
-.bar .btn {
-    width: 33%;
-    height: 50px;
-    cursor: pointer;
-    background-color: #fff;
-    padding: 10px 0;
-    border-radius: 30px;
-    border: 1px solid #c2cdef;
-    color: #120c35;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 5px;
-}
-.btn img {
-    width: 100%;
-}
-.btn i {
-    margin-left: 10px;
+    margin: 0.6rem 0 0.3rem 0;
+    color: var(--renk-sari);
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+        "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+    text-align: center;
 }
 
 /* ---------- Etkileşim durumları (hover, focus, sınıfla açılıp kapanma) ---------- */
@@ -511,10 +478,8 @@ h2 {
 .oyuncu:hover {
     background-color: var(--renk-kirmizi);
 }
-.oyuncu .bar.gizli {
-    max-height: 0;
-    opacity: 0;
-    visibility: hidden;
+.oyuncu:hover h2 {
+    color: #fff;
 }
 input[type="submit"]:hover {
     opacity: 0.8;
@@ -572,6 +537,77 @@ input[type="submit"]:focus {
 }
 .form-basari.gizli {
     display: none;
+}
+
+/* ---------- Arama dropdown ---------- */
+#arama-sonuc {
+    display: none;
+    position: fixed;
+    top: 55px;
+    right: 0;
+    width: 340px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    z-index: 200;
+    -webkit-overflow-scrolling: touch;
+}
+#arama-sonuc.acik {
+    display: block;
+}
+.arama-satir {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+}
+.arama-satir:hover,
+.arama-satir:focus {
+    background: #f7f7f7;
+    outline: none;
+}
+.arama-gorsel {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--renk-arka);
+}
+.arama-etiket {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.arama-etiket-haber {
+    background: #fff3cd;
+    color: #856404;
+}
+.arama-etiket-oyuncu {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+.arama-baslik {
+    font-size: 13px;
+    color: #222;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.arama-bos {
+    padding: 16px 14px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
 }
 
 /* ---------- Haber modal overlay ---------- */
@@ -674,6 +710,116 @@ body.modal-aktif {
     overflow: hidden;
     position: fixed;
     width: 100%;
+}
+
+/* ---------- Oyuncu modal overlay ---------- */
+#oyuncu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+#oyuncu-overlay.acik {
+    opacity: 1;
+}
+#oyuncu-modal {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    transform: translateY(30px);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+#oyuncu-overlay.acik #oyuncu-modal {
+    transform: translateY(0);
+}
+#oyuncu-modal-kapat {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+#oyuncu-modal-kapat:hover,
+#oyuncu-modal-kapat:focus {
+    background: var(--renk-kirmizi);
+    outline: none;
+}
+#oyuncu-modal-foto {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--renk-sari);
+    margin: 36px auto 12px;
+    display: block;
+}
+#oyuncu-modal-isim {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin: 0 20px 10px;
+    text-align: center;
+    height: auto;
+}
+.oyuncu-modal-bilgiler {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px 16px;
+}
+.oyuncu-modal-bilgi {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--renk-arka);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #333;
+}
+.oyuncu-modal-bilgi i {
+    color: var(--renk-kirmizi);
+    margin-right: 0;
+}
+.oyuncu-modal-bayrak {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+.oyuncu-modal-ozet {
+    font-size: 14px;
+    font-family: Cambria, serif;
+    color: #555;
+    line-height: 1.6;
+    margin: 0 20px 24px;
+    text-align: left;
 }
 
 /* ============================================================
