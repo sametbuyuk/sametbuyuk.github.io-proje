@@ -1,0 +1,191 @@
+{
+  "oyuncular": [
+    {
+      "id": 1,
+      "ad": "Uğurcan Çakır",
+      "formaNo": 1,
+      "mevki": "Kaleci (KL)",
+      "yas": 30,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/ugurcan-cakir.jpg",
+      "ozet": "A Milli Takım kalecisi Uğurcan Çakır, çizgi üzerindeki refleksleri, bire bir kurtarışları ve tecrübesiyle Galatasaray kalesinin bir numaralı ismidir."
+    },
+    {
+      "id": 2,
+      "ad": "Günay Güvenç",
+      "formaNo": 19,
+      "mevki": "Kaleci (KL)",
+      "yas": 35,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/gunay-guvenc.jpg",
+      "ozet": "Süper Lig tecrübesi ve soyunma odasındaki liderliğiyle öne çıkan deneyimli kaleci Günay Güvenç, kaleci rotasyonunda görev yapmaktadır."
+    },
+    {
+      "id": 3,
+      "ad": "Davinson Sánchez",
+      "formaNo": 6,
+      "mevki": "Stoper (STP)",
+      "yas": 30,
+      "ulke": "Kolombiya",
+      "bayrak": "img/bayraklar/kolombiya.jpg",
+      "foto": "img/oyuncular/davinson-sanchez.jpg",
+      "ozet": "Kolombiya Milli Takımı'nın da vazgeçilmez stoperi olan Davinson Sánchez, atletizmi, hava toplarındaki üstünlüğü ve geriden oyun kurma becerisiyle savunmanın lideridir."
+    },
+    {
+      "id": 4,
+      "ad": "Abdülkerim Bardakcı",
+      "formaNo": 42,
+      "mevki": "Stoper (STP)",
+      "yas": 32,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/abdulkerim-bardakci.jpg",
+      "ozet": "Takım kaptanlarından Abdülkerim Bardakcı, sol ayağıyla attığı uzun diyagonal paslar, duran toplardaki gol katkısı ve mücadeleci yapısıyla savunmanın temel taşlarındandır."
+    },
+    {
+      "id": 5,
+      "ad": "Kaan Ayhan",
+      "formaNo": 23,
+      "mevki": "Stoper / Ön Libero (STP)",
+      "yas": 32,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/kaan-ayhan.jpg",
+      "ozet": "Stoper, sağ bek ve ön libero mevkilerinde görev yapabilen çok yönlü milli futbolcu Kaan Ayhan, oyun görüşü ve pas kalitesiyle takımın jokeri konumundadır."
+    },
+    {
+      "id": 6,
+      "ad": "Ismail Jakobs",
+      "formaNo": 4,
+      "mevki": "Sol Bek (SLB)",
+      "yas": 27,
+      "ulke": "Senegal",
+      "bayrak": "img/bayraklar/senegal.jpg",
+      "foto": "img/oyuncular/ismail-jakobs.jpg",
+      "ozet": "Senegal Milli Takımı forması giyen Ismail Jakobs, yüksek temposu, çizgi bindirmeleri ve savunma sertliğiyle sol kanatta görev yapmaktadır."
+    },
+    {
+      "id": 7,
+      "ad": "Eren Elmalı",
+      "formaNo": 17,
+      "mevki": "Sol Bek (SLB)",
+      "yas": 26,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/eren-elmali.jpg",
+      "ozet": "A Milli Takım sol beki Eren Elmalı, bitmeyen enerjisi, savunma disiplini ve hücuma verdiği destekle sol bek rotasyonunun önemli isimlerindendir."
+    },
+    {
+      "id": 8,
+      "ad": "Wilfried Singo",
+      "formaNo": 90,
+      "mevki": "Sağ Bek (SĞB)",
+      "yas": 25,
+      "ulke": "Fildişi Sahili",
+      "bayrak": "img/bayraklar/fildisi-sahili.jpg",
+      "foto": "img/oyuncular/wilfried-singo.jpg",
+      "ozet": "Fildişi Sahili Milli Takımı oyuncusu Wilfried Singo, patlayıcı hızı, hava hakimiyeti ve ikili mücadele gücüyle sağ kanatta hem savunma hem hücum katkısı sunmaktadır."
+    },
+    {
+      "id": 9,
+      "ad": "Roland Sallai",
+      "formaNo": 7,
+      "mevki": "Sağ Bek / Sağ Kanat (SĞB)",
+      "yas": 29,
+      "ulke": "Macaristan",
+      "bayrak": "img/bayraklar/macaristan.jpg",
+      "foto": "img/oyuncular/roland-sallai.jpg",
+      "ozet": "Macaristan Milli Takımı'nın yıldızlarından Roland Sallai, hem sağ bek hem de kanat pozisyonlarında sergilediği pres gücü ve bitiriciliğiyle öne çıkmaktadır."
+    },
+    {
+      "id": 10,
+      "ad": "Lucas Torreira",
+      "formaNo": 34,
+      "mevki": "Ön Libero (ÖL)",
+      "yas": 30,
+      "ulke": "Uruguay",
+      "bayrak": "img/bayraklar/uruguay.jpg",
+      "foto": "img/oyuncular/lucas-torreira.jpg",
+      "ozet": "Orta sahanın dinamosu Lucas Torreira, top kapma becerisi, yüksek pres direnci ve oyun temposunu belirleyen enerjisiyle takımın vazgeçilmez isimlerindendir."
+    },
+    {
+      "id": 11,
+      "ad": "Mario Lemina",
+      "formaNo": 99,
+      "mevki": "Ön Libero (ÖL)",
+      "yas": 33,
+      "ulke": "Gabon",
+      "bayrak": "img/bayraklar/gabon.jpg",
+      "foto": "img/oyuncular/mario-lemina.jpg",
+      "ozet": "Gabonlu tecrübeli orta saha Mario Lemina, dinamizmi, ikili mücadele kazanma oranı ve baskı altından top çıkarma becerisiyle orta sahada denge sağlamaktadır."
+    },
+    {
+      "id": 12,
+      "ad": "Gabriel Sara",
+      "formaNo": 8,
+      "mevki": "Merkez Orta Saha (MO)",
+      "yas": 27,
+      "ulke": "Brezilya",
+      "bayrak": "img/bayraklar/brezilya.jpg",
+      "foto": "img/oyuncular/gabriel-sara.jpg",
+      "ozet": "Brezilyalı orta saha Gabriel Sara, duran top ustalığı, kilit pasları ve ceza sahası çevresindeki şut tehdidiyle hücum organizasyonlarının merkezinde yer almaktadır."
+    },
+    {
+      "id": 13,
+      "ad": "İlkay Gündoğan",
+      "formaNo": 20,
+      "mevki": "Merkez Orta Saha (MO)",
+      "yas": 36,
+      "ulke": "Almanya",
+      "bayrak": "img/bayraklar/almanya.jpg",
+      "foto": "img/oyuncular/ilkay-gundogan.jpg",
+      "ozet": "Kariyeri boyunca Avrupa'nın zirvesinde sayısız kupa kazanan tecrübeli maestro İlkay Gündoğan, oyun zekâsı, pas temposu ve liderliğiyle orta sahaya yön vermektedir."
+    },
+    {
+      "id": 14,
+      "ad": "Barış Alper Yılmaz",
+      "formaNo": 53,
+      "mevki": "Sol Kanat / Sağ Kanat (SLK)",
+      "yas": 26,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/baris-alper-yilmaz.jpg",
+      "ozet": "A Milli Takım'ın vazgeçilmez hücum oyuncularından Barış Alper Yılmaz, fiziksel dayanıklılığı, patlayıcı koşuları ve bitmeyen presiyle kanatlarda fark yaratmaktadır."
+    },
+    {
+      "id": 15,
+      "ad": "Leroy Sané",
+      "formaNo": 10,
+      "mevki": "Sağ Kanat (SĞK)",
+      "yas": 30,
+      "ulke": "Almanya",
+      "bayrak": "img/bayraklar/almanya.jpg",
+      "foto": "img/oyuncular/leroy-sane.jpg",
+      "ozet": "Alman milli yıldız Leroy Sané, sağ kanattan içeri kat ederek sol ayağıyla ürettiği goller, hızı ve Şampiyonlar Ligi tecrübesiyle hücum hattına sınıf atlatmaktadır."
+    },
+    {
+      "id": 16,
+      "ad": "Yunus Akgün",
+      "formaNo": 11,
+      "mevki": "Sağ Kanat (SĞK)",
+      "yas": 26,
+      "ulke": "Türkiye",
+      "bayrak": "img/bayraklar/turkiye.jpg",
+      "foto": "img/oyuncular/yunus-akgun.jpg",
+      "ozet": "Galatasaray altyapısından yetişen Yunus Akgün, top tekniği, ani yön değiştirmeleri ve hücumdaki yaratıcılığıyla kanat rotasyonunun kilit isimlerindendir."
+    },
+    {
+      "id": 17,
+      "ad": "Victor Osimhen",
+      "formaNo": 45,
+      "mevki": "Santrfor (ST)",
+      "yas": 27,
+      "ulke": "Nijerya",
+      "bayrak": "img/bayraklar/nijerya.jpg",
+      "foto": "img/oyuncular/victor-osimhen.jpg",
+      "ozet": "Nijeryalı dünya yıldızı golcü Victor Osimhen, ceza sahası içi bitiriciliği, hava toplarındaki hakimiyeti ve rakip savunmaya yaptığı amansız baskıyla takımın gol yükünü sırtlamaktadır."
+    }
+  ]
+}
