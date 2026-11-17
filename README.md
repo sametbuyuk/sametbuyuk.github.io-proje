@@ -30,7 +30,8 @@ data/    JSON veri dosyaları (haberler.json, oyuncular.json)
 
 ## Kullanılan API
 
-Harici API kullanılmamıştır. Veri kaynağı olarak projede yer alan `data/haberler.json` ve `data/oyuncular.json` dosyaları `fetch` + `async/await` ile okunmaktadır.
+- **ESPN herkese açık API (anahtarsız):** `https://site.web.api.espn.com/apis/v2/sports/soccer/tur.1/standings` — tüm sayfalarda sol taraftaki Süper Lig puan durumu tablosu bu adresten `fetch` + `async/await` ile çekilir (`js/main.js` → `puanDurumunuYukle()`). API anahtarı gerektirmez, bu yüzden depoda gizli bilgi yoktur. Resmî olarak belgelenmiş bir API olmadığından yanıt vermezse kutuda hata mesajı gösterilir.
+- **Yerel JSON:** `data/haberler.json` ve `data/oyuncular.json` dosyaları `fetch` + `async/await` ile okunur.
 
 ---
 
@@ -74,7 +75,7 @@ Harici API kullanılmamıştır. Veri kaynağı olarak projede yer alan `data/ha
 
 | # | Gereksinim | Durum | Dosya / Satır |
 |---|---|---|---|
-| V1 | `fetch` + `async/await` ile veri çekme | ✅ | `js/main.js` — `haberleriYukle()` (`data/haberler.json`) ve `kadroYukle()` (`data/oyuncular.json`) |
+| V1 | `fetch` + `async/await` ile veri çekme | ✅ | `js/main.js` — `haberleriYukle()` (`data/haberler.json`), `kadroYukle()` (`data/oyuncular.json`) ve `puanDurumunuYukle()` (ESPN API) |
 | V2 | Yükleniyor durumunun ekranda gösterilmesi | ✅ | `js/main.js` + `css/style.css` — `#haber-durum` ⏳ kartı ve `#kadro-durum` ⏳ kartı |
 | V3 | Hata durumunun ekranda gösterilmesi | ✅ | `js/main.js` + `css/style.css` — `.haber-hata` ⚠️ kartı; her iki fetch'te `try/catch` |
 | V4 | `localStorage` ile en az bir bilginin saklanması | ✅ | `js/main.js` — `formTaslaginiAyarla()`: form alanları her `input` olayında `formTaslagi` anahtarıyla kaydedilir; başarılı gönderimde temizlenir |
@@ -92,7 +93,7 @@ Harici API kullanılmamıştır. Veri kaynağı olarak projede yer alan `data/ha
 | # | Gereksinim | Durum | Dosya / Satır |
 |---|---|---|---|
 | G1 | Kullanıcı girdisi `textContent` ile yazılır, `innerHTML` ile değil | ✅ | `js/main.js` — tüm dinamik içerik `textContent` ile yazılır; içerik temizleme `replaceChildren()` ile yapılır, projede `innerHTML` kullanılmaz |
-| G2 | API anahtarı herkese açık depoya konmaz | ✅ | Harici API kullanılmıyor |
+| G2 | API anahtarı herkese açık depoya konmaz | ✅ | Kullanılan ESPN API'si anahtarsızdır; depoda anahtar yok |
 
 ### Kod Yönetimi
 

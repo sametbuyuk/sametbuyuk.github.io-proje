@@ -240,7 +240,7 @@ async function kadroYukle() {
     if (!liste) return;
 
     try {
-        const yanit = await fetch("data/oyuncular.json");
+        const yanit = await fetch("data/oyuncular.json", { cache: "no-cache" });
         if (!yanit.ok) throw new Error("HTTP " + yanit.status);
         const veri = await yanit.json();
         OYUNCULAR = veri.oyuncular || [];
@@ -577,7 +577,7 @@ async function haberleriYukle() {
     if (!liste) return;
 
     try {
-        const yanit = await fetch("data/haberler.json");
+        const yanit = await fetch("data/haberler.json", { cache: "no-cache" });
         if (!yanit.ok) {
             throw new Error("HTTP " + yanit.status);
         }
@@ -782,6 +782,119 @@ function formTaslaginiAyarla() {
     });
 }
 
+/* ---------- Süper Lig puan durumu: ESPN herkese açık API (anahtar gerektirmez) ---------- */
+const PUAN_API_ADRESI = "https://site.web.api.espn.com/apis/v2/sports/soccer/tur.1/standings";
+const GALATASARAY_ESPN_ID = "432";
+
+/* ESPN takım adlarını Türkçe karakterli yazar; listede olmayan takımda ESPN'in adı kullanılır */
+const TAKIM_ADLARI = {
+    "Besiktas": "Beşiktaş",
+    "Fenerbahce": "Fenerbahçe",
+    "Kasimpasa": "Kasımpaşa",
+    "Istanbul Basaksehir": "Başakşehir",
+    "Goztepe": "Göztepe",
+    "Caykur Rizespor": "Rizespor",
+    "Erzurum BB": "Erzurumspor",
+    "Genclerbirligi": "Gençlerbirliği",
+    "Eyupspor": "Eyüpspor",
+    "Amed SFK": "Amedspor",
+};
+
+function istatistikDegeri(istatistikler, ad) {
+    const bulunan = istatistikler.find(function (s) { return s.name === ad; });
+    return bulunan ? bulunan.displayValue : "-";
+}
+
+function puanTablosunuGoster(kutu, siralama) {
+    const tablo = document.createElement("table");
+    tablo.className = "puan-tablosu";
+
+    const baslikSatiri = document.createElement("tr");
+    [["#", "Sıra"], ["Takım", "Takım"], ["O", "Oynanan maç"], ["AV", "Averaj"], ["P", "Puan"]].forEach(function (sutun) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = sutun[0];
+        th.title = sutun[1];
+        baslikSatiri.appendChild(th);
+    });
+    const thead = document.createElement("thead");
+    thead.appendChild(baslikSatiri);
+    tablo.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    siralama.forEach(function (kayit) {
+        const takim = kayit.team;
+        const takimAdi = TAKIM_ADLARI[takim.displayName] || takim.shortDisplayName || takim.displayName;
+        const satir = document.createElement("tr");
+        if (takim.id === GALATASARAY_ESPN_ID) satir.classList.add("puan-gs");
+
+        const sira = document.createElement("td");
+        sira.textContent = istatistikDegeri(kayit.stats, "rank");
+        satir.appendChild(sira);
+
+        const takimHucre = document.createElement("td");
+        takimHucre.className = "puan-takim";
+        if (takim.logos && takim.logos.length > 0) {
+            const logo = document.createElement("img");
+            logo.src = takim.logos[0].href;
+            logo.alt = takimAdi + " logosu";
+            logo.width = 16;
+            logo.height = 16;
+            logo.loading = "lazy";
+            takimHucre.appendChild(logo);
+        }
+        const ad = document.createElement("span");
+        ad.textContent = takimAdi;
+        takimHucre.appendChild(ad);
+        satir.appendChild(takimHucre);
+
+        ["gamesPlayed", "pointDifferential", "points"].forEach(function (alan) {
+            const td = document.createElement("td");
+            td.textContent = istatistikDegeri(kayit.stats, alan);
+            satir.appendChild(td);
+        });
+
+        tbody.appendChild(satir);
+    });
+    tablo.appendChild(tbody);
+    kutu.appendChild(tablo);
+
+    const kaynak = document.createElement("p");
+    kaynak.className = "puan-kaynak";
+    kaynak.textContent = "Kaynak: ESPN";
+    kutu.appendChild(kaynak);
+}
+
+async function puanDurumunuYukle() {
+    const kutu = document.getElementById("puan-durumu");
+    const durum = document.getElementById("puan-durum");
+    if (!kutu) return;
+
+    try {
+        const yanit = await fetch(PUAN_API_ADRESI);
+        if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+        const veri = await yanit.json();
+        const sezon = veri.children && veri.children[0];
+        const siralama = sezon && sezon.standings ? sezon.standings.entries : [];
+        if (!siralama || siralama.length === 0) throw new Error("Puan durumu verisi boş");
+
+        siralama.sort(function (a, b) {
+            return Number(istatistikDegeri(a.stats, "rank")) - Number(istatistikDegeri(b.stats, "rank"));
+        });
+
+        if (durum) durum.remove();
+        puanTablosunuGoster(kutu, siralama);
+    } catch (hata) {
+        if (durum) {
+            durum.textContent = "Puan durumu şu an yüklenemiyor.";
+            durum.classList.add("puan-hata");
+        }
+        console.error("Puan durumu yüklenemedi:", hata);
+    } finally {
+        kutu.setAttribute("aria-busy", "false");
+    }
+}
+
 /* ---------- Başlat ---------- */
 aramaKutusunuAyarla();
 aramaFilteresiniAyarla();
@@ -790,3 +903,4 @@ formTaslaginiAyarla();
 iletisimFormunuAyarla();
 haberleriYukle();
 kadroYukle();
+puanDurumunuYukle();
