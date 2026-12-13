@@ -1,6 +1,6 @@
 # Galatasaray Taraftar Sitesi
 
-- **Canlı site:** _(yayına alındıktan sonra eklenecek)_
+- **Canlı site:** https://sametbuyuk.github.io/sametbuyuk.github.io-proje/
 - **GitHub deposu:** https://github.com/sametbuyuk/sametbuyuk.github.io-proje
 
 CEN303 Web Mobil Programlama dersi final projesi. Site yalnızca HTML, CSS ve JavaScript ile hazırlanmıştır. Framework veya hazır kütüphane (Bootstrap, Tailwind, jQuery vb.) kullanılmamıştır; dışarıdan yalnızca ikonlar için Font Awesome yüklenir.
@@ -20,6 +20,19 @@ Galatasaray taraftarları için hazırlanmış, çok sayfalı ve telefon/tablet/
 | `iletisim.html` | İletişim formu. Alanlar JavaScript ile doğrulanır, hata mesajı ilgili alanın altında çıkar, yazılanlar taslak olarak tarayıcıda saklanır. Site statik olduğu için mesaj bir sunucuya gönderilmez; başarılı gönderimde kullanıcıya onay mesajı gösterilir. |
 
 Tüm sayfalarda ortak olanlar: üstte site içi arama (haber ve oyuncu arar), mobilde açılıp kapanan menü, Süper Lig puan durumu tablosu (masaüstünde solda hep açık; tablet ve telefonda içerik öne çıksın diye başlığa tıklayınca açılıp kapanır).
+
+## Duyarlı (responsive) tasarım
+
+Site masaüstü öncelikli yazılmıştır: temel stiller geniş ekran içindir, ekran daraldıkça `max-width` medya sorguları devreye girer. Tüm sayfalarda `<meta name="viewport" content="width=device-width, initial-scale=1.0">` bulunur.
+
+| Ekran | Genişlik | Medya sorgusu (`css/style.css`) | Değişenler |
+|---|---|---|---|
+| Masaüstü | 1101 px ve üzeri | Yok (temel stiller) | Menü ve puan durumu solda dikey sütunda, puan tablosu hep açık. Haberler 2, kadro 4, galeri 3 sütun. |
+| Küçük masaüstü | 951 – 1100 px | `@media (max-width: 1100px)` — satır 973 | Kadro 3 sütuna iner (oyuncu kartları taşmasın diye). |
+| Tablet | 601 – 950 px | `@media (max-width: 950px)` — satır 983 | Sol sütun kalkar, menü içeriğin üstünde yatay sıralanır. Puan durumu kapalı başlar, başlığa tıklayınca açılır. Haberler 2, kadro 3, galeri 2 sütun. Banner yüksekliği 150 px. |
+| Telefon | 600 px ve altı | `@media (max-width: 600px)` — satır 1104 | Menü hamburger butonuyla açılıp kapanır. Haberler tek, kadro ve galeri 2 sütun. İletişim formunda etiket ve alan alt alta. Haber penceresi ekranın ortasında açılır, uzun metin kutu içinde kaydırılır. Banner yüksekliği 110 px, üst çubuktaki arama kutusu daralır. |
+
+Sayfalar 320 px ile 1920 px arasındaki 18 farklı genişlikte; normal hâlde, arama kutusu, puan tablosu ve mobil menü açıkken ayrı ayrı denenmiş, hiçbirinde yatay taşma olmadığı kontrol edilmiştir.
 
 ## Gereksinimlerin karşılandığı yerler
 
