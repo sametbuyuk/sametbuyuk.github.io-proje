@@ -5,12 +5,13 @@
 
 /* ---------- Üst çubuk: arama kutusunu aç/kapat ---------- */
 function aramaKutusunuAyarla() {
-    const aramaIkonu = document.querySelector(".fa-search");
+    const aramaBtn = document.getElementById("arama-btn");
     const aramaKutusu = document.getElementById("arama");
-    if (!aramaIkonu || !aramaKutusu) return;
+    if (!aramaBtn || !aramaKutusu) return;
 
-    aramaIkonu.addEventListener("click", function () {
+    aramaBtn.addEventListener("click", function () {
         const acildi = aramaKutusu.classList.toggle("acik");
+        aramaBtn.setAttribute("aria-expanded", String(acildi));
         if (acildi) {
             aramaKutusu.focus();
         } else {
@@ -123,6 +124,7 @@ function aramaYap(sorgu) {
             if (aramaKutusu) {
                 aramaKutusu.value = "";
                 aramaKutusu.classList.remove("acik");
+                document.getElementById("arama-btn").setAttribute("aria-expanded", "false");
             }
             if (sonuc.tur === "haber") {
                 haberAc(sonuc.id);
@@ -144,11 +146,30 @@ function aramaYap(sorgu) {
     dropdown.classList.add("acik");
 }
 
+/* Arama her sayfada çalışsın: haber veya oyuncu verisi bu sayfada yüklenmediyse bir kez çek */
+async function aramaVerileriniYukle() {
+    try {
+        if (HABERLER.length === 0) {
+            const yanit = await fetch("data/haberler.json", { cache: "no-cache" });
+            const veri = await yanit.json();
+            HABERLER = veri.haberler || [];
+        }
+        if (OYUNCULAR.length === 0) {
+            const yanit = await fetch("data/oyuncular.json", { cache: "no-cache" });
+            const veri = await yanit.json();
+            OYUNCULAR = veri.oyuncular || [];
+        }
+    } catch (hata) {
+        console.error("Arama verileri yüklenemedi:", hata);
+    }
+}
+
 function aramaFilteresiniAyarla() {
     const aramaKutusu = document.getElementById("arama");
     if (!aramaKutusu) return;
 
-    aramaKutusu.addEventListener("input", function () {
+    aramaKutusu.addEventListener("input", async function () {
+        await aramaVerileriniYukle();
         aramaYap(aramaKutusu.value.trim());
     });
 
@@ -166,6 +187,7 @@ function aramaFilteresiniAyarla() {
         if (e.key === "Escape") {
             aramaSonuclariniKapat();
             aramaKutusu.classList.remove("acik");
+            document.getElementById("arama-btn").setAttribute("aria-expanded", "false");
             aramaKutusu.value = "";
         }
     });
@@ -387,6 +409,7 @@ function oyuncuModalAc(id) {
 
     oyuncuModalDoldur(kutu, oyuncu);
 
+    /* Önce display:flex yap, sonra sınıfı ekle (geçiş çalışsın) */
     overlay.style.display = "flex";
     requestAnimationFrame(function () {
         overlay.classList.add("acik");
@@ -400,7 +423,8 @@ function oyuncuModalAc(id) {
 
 function oyuncuModalKapat() {
     const overlay = document.getElementById("oyuncu-overlay");
-    if (!overlay) return;
+    /* Modal zaten kapalıysa bir şey yapma (ESC her basışta bu fonksiyonu çağırır) */
+    if (!overlay || !overlay.classList.contains("acik")) return;
     overlay.classList.remove("acik");
     document.body.classList.remove("modal-aktif");
     overlay.addEventListener("transitionend", function () {
@@ -476,10 +500,11 @@ function iletisimFormunuAyarla() {
     form.addEventListener("submit", function (olay) {
         olay.preventDefault();
 
-        /* Tüm alanları doğrula */
-        const hepsiGecerli = Object.keys(ALAN_KURALLARI)
-            .map(alaniDogrula)
-            .every(Boolean);
+        /* Tüm alanları doğrula; hatalı olan her alanın mesajı gösterilsin */
+        let hepsiGecerli = true;
+        Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
+            if (!alaniDogrula(alanAdi)) hepsiGecerli = false;
+        });
 
         if (!hepsiGecerli) return;
 
@@ -512,7 +537,6 @@ function iletisimFormunuAyarla() {
 
 /* ---------- Anasayfa: haberleri JSON'dan çek ve kartları dinamik oluştur ---------- */
 let HABERLER = [];
-let SECILI_HABER_ID = null;
 
 function ilkParagraf(haber) {
     const parcalar = haber.paragraflar || [];
@@ -706,7 +730,6 @@ function modalAc(haber) {
     });
 
     document.body.classList.add("modal-aktif");
-    SECILI_HABER_ID = haber.id;
 
     /* Odağı kapat butonuna taşı (erişilebilirlik) */
     const kapatBtn = kutu.querySelector("#modal-kapat");
@@ -715,10 +738,10 @@ function modalAc(haber) {
 
 function modalKapat() {
     const overlay = document.getElementById("haber-overlay");
-    if (!overlay) return;
+    /* Modal zaten kapalıysa bir şey yapma (ESC her basışta bu fonksiyonu çağırır) */
+    if (!overlay || !overlay.classList.contains("acik")) return;
     overlay.classList.remove("acik");
     document.body.classList.remove("modal-aktif");
-    SECILI_HABER_ID = null;
 
     /* Geçiş bitince gizle */
     overlay.addEventListener(
@@ -736,6 +759,91 @@ function haberAc(id) {
     });
     if (!haber) return;
     modalAc(haber);
+}
+
+/* ---------- Galeri: görsele tıklayınca yeni sekme yerine modalda büyük aç ---------- */
+function galeriModalOlustur() {
+    const overlay = document.createElement("div");
+    overlay.id = "galeri-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Galeri görseli");
+
+    const kutu = document.createElement("figure");
+    kutu.id = "galeri-modal";
+
+    const kapatBtn = document.createElement("button");
+    kapatBtn.id = "galeri-modal-kapat";
+    kapatBtn.type = "button";
+    kapatBtn.setAttribute("aria-label", "Görseli kapat");
+    kapatBtn.textContent = "✕";
+    kapatBtn.addEventListener("click", galeriModalKapat);
+
+    const gorsel = document.createElement("img");
+    gorsel.id = "galeri-modal-gorsel";
+
+    const aciklama = document.createElement("figcaption");
+    aciklama.id = "galeri-modal-aciklama";
+
+    kutu.appendChild(kapatBtn);
+    kutu.appendChild(gorsel);
+    kutu.appendChild(aciklama);
+    overlay.appendChild(kutu);
+    document.body.appendChild(overlay);
+
+    /* Görselin dışına tıklayınca kapat */
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) galeriModalKapat();
+    });
+
+    /* ESC ile kapat */
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") galeriModalKapat();
+    });
+
+    return overlay;
+}
+
+function galeriModalAc(kaynak, altMetin) {
+    let overlay = document.getElementById("galeri-overlay");
+    if (!overlay) overlay = galeriModalOlustur();
+
+    const gorsel = document.getElementById("galeri-modal-gorsel");
+    gorsel.src = kaynak;
+    gorsel.alt = altMetin;
+    document.getElementById("galeri-modal-aciklama").textContent = altMetin;
+
+    /* Önce display:flex yap, sonra sınıfı ekle (geçiş çalışsın) */
+    overlay.style.display = "flex";
+    requestAnimationFrame(function () {
+        overlay.classList.add("acik");
+    });
+
+    document.body.classList.add("modal-aktif");
+    document.getElementById("galeri-modal-kapat").focus();
+}
+
+function galeriModalKapat() {
+    const overlay = document.getElementById("galeri-overlay");
+    /* Modal zaten kapalıysa bir şey yapma (ESC her basışta bu fonksiyonu çağırır) */
+    if (!overlay || !overlay.classList.contains("acik")) return;
+    overlay.classList.remove("acik");
+    document.body.classList.remove("modal-aktif");
+    overlay.addEventListener("transitionend", function () {
+        overlay.style.display = "none";
+    }, { once: true });
+}
+
+function galeriyiAyarla() {
+    const baglantilar = document.querySelectorAll(".galeri-listesi .link");
+    baglantilar.forEach(function (baglanti) {
+        baglanti.addEventListener("click", function (e) {
+            /* Bağlantının görseli yeni sayfada açmasını engelle, modalda göster */
+            e.preventDefault();
+            const kucukGorsel = baglanti.querySelector("img");
+            galeriModalAc(baglanti.href, kucukGorsel ? kucukGorsel.alt : "");
+        });
+    });
 }
 
 /* ---------- Form taslağı: localStorage ile kaydet/geri yükle ---------- */
@@ -774,11 +882,6 @@ function formTaslaginiAyarla() {
             });
             localStorage.setItem(ANAHTAR, JSON.stringify(veri));
         });
-    });
-
-    /* Başarılı gönderimde taslağı temizle */
-    form.addEventListener("formTemizle", function () {
-        localStorage.removeItem(ANAHTAR);
     });
 }
 
@@ -895,12 +998,26 @@ async function puanDurumunuYukle() {
     }
 }
 
+/* Tablet ve telefonda başlığa tıklayınca puan tablosunu aç/kapat (masaüstünde tablo hep açık) */
+function puanDurumuAcKapatAyarla() {
+    const kutu = document.getElementById("puan-durumu");
+    const btn = document.getElementById("puan-ac-kapat");
+    if (!kutu || !btn) return;
+
+    btn.addEventListener("click", function () {
+        const acik = kutu.classList.toggle("acik");
+        btn.setAttribute("aria-expanded", String(acik));
+    });
+}
+
 /* ---------- Başlat ---------- */
 aramaKutusunuAyarla();
 aramaFilteresiniAyarla();
 hamburgerMenusunuAyarla();
+galeriyiAyarla();
 formTaslaginiAyarla();
 iletisimFormunuAyarla();
 haberleriYukle();
 kadroYukle();
 puanDurumunuYukle();
+puanDurumuAcKapatAyarla();
