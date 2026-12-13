@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="img/favicon.png" />
         <link rel="stylesheet" href="css/style.css" />
         <link
             rel="stylesheet"
@@ -17,12 +18,13 @@
         <div id="social">
             <span id="bslk">Galatasaray </span>
 
-            <input type="text" name="" id="arama" />
-            <i class="fas fa-search"></i>
-            <i class="fab fa-facebook"></i>
-            <i class="fab fa-instagram"></i>
-            <i class="fab fa-twitter"></i>
-            <i class="fab fa-google"></i>
+            <input type="text" name="arama" id="arama" placeholder="Oyuncu / haber ara" aria-label="Sitede haber veya oyuncu ara" />
+            <button type="button" id="arama-btn" aria-label="Aramayı aç" aria-expanded="false" aria-controls="arama">
+                <i class="fas fa-search"></i>
+            </button>
+            <a href="https://www.facebook.com/Galatasaray" target="_blank" rel="noopener" aria-label="Galatasaray Facebook sayfası"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/galatasaray/" target="_blank" rel="noopener" aria-label="Galatasaray Instagram hesabı"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/GalatasaraySK" target="_blank" rel="noopener" aria-label="Galatasaray X (Twitter) hesabı"><i class="fab fa-twitter"></i></a>
         </div>
         <div id="container">
             <header>
@@ -52,7 +54,9 @@
                         </li>
                     </ul>
                     <div class="puan" id="puan-durumu" aria-live="polite" aria-busy="true">
-                        <h2 class="puan-baslik">Süper Lig Puan Durumu</h2>
+                        <h2 class="puan-baslik">
+                            <button type="button" id="puan-ac-kapat" aria-expanded="false" aria-controls="puan-durumu">Süper Lig Puan Durumu</button>
+                        </h2>
                         <p class="puan-durum" id="puan-durum">Puan durumu yükleniyor…</p>
                     </div>
                 </nav>
