@@ -220,6 +220,11 @@ function oyuncuKartlariniGoster(oyuncular) {
     const liste = document.getElementById("kadro-listesi");
     if (!liste) return;
 
+    /* Filtre değişince önceki kartlar kaldırılır, yalnızca seçilen gruptakiler oluşturulur */
+    liste.querySelectorAll(".oyuncu").forEach(function (eskiKart) {
+        eskiKart.remove();
+    });
+
     const parca = document.createDocumentFragment();
 
     oyuncular.forEach(function (oyuncu) {
@@ -256,6 +261,46 @@ function oyuncuKartlariniGoster(oyuncular) {
     liste.appendChild(parca);
 }
 
+/* Kadro filtresi: mevki gruplarını listeleyen açılır seçim kutusu */
+const MEVKI_GRUPLARI = ["Tümü", "Kaleci", "Defans", "Orta Saha", "Forvet"];
+
+function gruptakiOyuncular(grup) {
+    if (grup === "Tümü") return OYUNCULAR;
+    return OYUNCULAR.filter(function (oyuncu) {
+        return oyuncu.grup === grup;
+    });
+}
+
+function kadroFiltresiniOlustur() {
+    const liste = document.getElementById("kadro-listesi");
+    if (!liste) return;
+
+    const filtre = document.createElement("div");
+    filtre.className = "kadro-filtre";
+
+    const etiket = document.createElement("label");
+    etiket.htmlFor = "mevki-secimi";
+    const ikon = document.createElement("i");
+    ikon.className = "fas fa-filter";
+    etiket.append(ikon, "Mevki");
+    filtre.appendChild(etiket);
+
+    const secim = document.createElement("select");
+    secim.id = "mevki-secimi";
+    MEVKI_GRUPLARI.forEach(function (grup) {
+        const secenek = document.createElement("option");
+        secenek.value = grup;
+        secenek.textContent = grup + " (" + gruptakiOyuncular(grup).length + ")";
+        secim.appendChild(secenek);
+    });
+    secim.addEventListener("change", function () {
+        oyuncuKartlariniGoster(gruptakiOyuncular(secim.value));
+    });
+    filtre.appendChild(secim);
+
+    liste.prepend(filtre);
+}
+
 async function kadroYukle() {
     const liste = document.getElementById("kadro-listesi");
     const durum = document.getElementById("kadro-durum");
@@ -272,6 +317,7 @@ async function kadroYukle() {
         }
         if (durum) durum.remove();
         liste.setAttribute("aria-busy", "false");
+        kadroFiltresiniOlustur();
         oyuncuKartlariniGoster(OYUNCULAR);
     } catch (hata) {
         liste.setAttribute("aria-busy", "false");
@@ -439,6 +485,7 @@ const ALAN_KURALLARI = {
     ad:     { etiket: "Ad",     min: 2  },
     soyad:  { etiket: "Soyad",  min: 2  },
     eposta: { etiket: "E-posta", eposta: true },
+    konu:   { etiket: "Konu" },
     mesaj:  { etiket: "Mesaj",  min: 10 },
 };
 
@@ -478,9 +525,22 @@ function alaniDogrula(alanAdi) {
     return true;
 }
 
+/* Mesaj kutusunun altında yazılan karakter sayısını gösterir (ör. 25 / 500) */
+function mesajSayaciniGuncelle() {
+    const mesaj = document.getElementById("mesaj");
+    const sayac = document.getElementById("mesaj-sayac");
+    if (!mesaj || !sayac) return;
+    sayac.textContent = mesaj.value.length + " / " + mesaj.maxLength;
+    sayac.classList.toggle("sayac-dolu", mesaj.value.length >= mesaj.maxLength);
+}
+
 function iletisimFormunuAyarla() {
     const form = document.getElementById("iletisim-formu");
     if (!form) return;
+
+    /* Taslaktan gelen mesaj varsa sayaç onu da saysın diye açılışta bir kez çalışır */
+    mesajSayaciniGuncelle();
+    document.getElementById("mesaj").addEventListener("input", mesajSayaciniGuncelle);
 
     /* Alandan çıkılınca o alanı doğrula (blur) */
     Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
@@ -513,24 +573,26 @@ function iletisimFormunuAyarla() {
         if (basari) {
             const ad = document.getElementById("ad").value.trim();
             const soyad = document.getElementById("soyad").value.trim();
+            const konu = document.getElementById("konu").value;
             basari.textContent =
-                "Sayın " + ad + " " + soyad + ", mesajınız alınmıştır. En kısa sürede dönüş yapılacaktır.";
+                "Sayın " + ad + " " + soyad + ", \"" + konu + "\" konulu mesajınız alınmıştır. En kısa sürede dönüş yapılacaktır.";
             basari.classList.remove("gizli");
             basari.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
         form.reset();
+        mesajSayaciniGuncelle();
 
         /* Taslağı temizle */
         localStorage.removeItem("formTaslagi");
 
         /* Geçerli/geçersiz sınıflarını temizle */
         Object.keys(ALAN_KURALLARI).forEach(function (alanAdi) {
+            hataMesajiniGoster(alanAdi, "");
             const alan = document.getElementById(alanAdi);
             if (alan) {
                 alan.classList.remove("alan-gecerli", "alan-gecersiz");
             }
-            hataMesajiniGoster(alanAdi, "");
         });
     });
 }
@@ -846,12 +908,100 @@ function galeriyiAyarla() {
     });
 }
 
+/* ---------- Kupalar: kupaları JSON'dan çek ve kartları oluştur ---------- */
+function kupaKartlariniGoster(kupalar) {
+    const liste = document.getElementById("kupa-listesi");
+    if (!liste) return;
+
+    kupalar.forEach(function (kupa) {
+        const kart = document.createElement("article");
+        kart.className = "kupa";
+
+        /* Fotoğrafı olmayan kupada yerine ikon gösterilir */
+        if (kupa.foto) {
+            const foto = document.createElement("img");
+            foto.className = "kupa-gorsel";
+            foto.src = kupa.foto;
+            foto.alt = kupa.altMetin;
+
+            /* tabIndex sayesinde telefonda dokununca da kaynak yazısı açılır */
+            const cerceve = document.createElement("figure");
+            cerceve.className = "kupa-foto";
+            cerceve.tabIndex = -1;
+            cerceve.appendChild(foto);
+
+            /* Fotoğrafların lisansı gereği çeken kişi ve kaynak belirtilir */
+            if (kupa.fotoKaynak) {
+                const kaynak = document.createElement("a");
+                kaynak.className = "kupa-kaynak";
+                kaynak.href = kupa.fotoAdres;
+                kaynak.target = "_blank";
+                kaynak.rel = "noopener";
+                kaynak.textContent = "Fotoğraf: " + kupa.fotoKaynak;
+                cerceve.appendChild(kaynak);
+            }
+            kart.appendChild(cerceve);
+        } else {
+            const ikon = document.createElement("i");
+            ikon.className = "fas fa-trophy kupa-gorsel";
+            ikon.setAttribute("aria-hidden", "true");
+            kart.appendChild(ikon);
+        }
+
+        const bilgi = document.createElement("div");
+        bilgi.className = "kupa-bilgi";
+        kart.appendChild(bilgi);
+
+        /* Kupa sayısı ayrıca yazılmaz, yıl listesinin uzunluğundan bulunur */
+        const baslik = document.createElement("h2");
+        const sayi = document.createElement("span");
+        sayi.className = "kupa-sayi";
+        sayi.textContent = kupa.yillar.length;
+        baslik.append(sayi, " " + kupa.ad);
+        bilgi.appendChild(baslik);
+
+        const aciklama = document.createElement("p");
+        aciklama.textContent = kupa.aciklama;
+        bilgi.appendChild(aciklama);
+
+        const yilListesi = document.createElement("ul");
+        yilListesi.className = "kupa-yillar";
+        kupa.yillar.forEach(function (yil) {
+            const satir = document.createElement("li");
+            satir.textContent = yil;
+            yilListesi.appendChild(satir);
+        });
+        bilgi.appendChild(yilListesi);
+
+        liste.appendChild(kart);
+    });
+}
+
+async function kupalariYukle() {
+    const liste = document.getElementById("kupa-listesi");
+    const durum = document.getElementById("kupa-durum");
+    if (!liste) return;
+
+    try {
+        const yanit = await fetch("data/kupalar.json", { cache: "no-cache" });
+        if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+        const veri = await yanit.json();
+        durum.remove();
+        kupaKartlariniGoster(veri.kupalar);
+    } catch (hata) {
+        durum.textContent = "Kupalar yüklenemedi. Sayfayı yenileyin.";
+        durum.classList.add("haber-hata");
+        console.error("Kupalar yüklenemedi:", hata);
+    }
+    liste.setAttribute("aria-busy", "false");
+}
+
 /* ---------- Form taslağı: localStorage ile kaydet/geri yükle ---------- */
 function formTaslaginiAyarla() {
     const form = document.getElementById("iletisim-formu");
     if (!form) return;
 
-    const ALANLAR = ["ad", "soyad", "eposta", "mesaj"];
+    const ALANLAR = ["ad", "soyad", "eposta", "konu", "mesaj"];
     const ANAHTAR = "formTaslagi";
 
     /* Sayfa açılınca kayıtlı taslağı geri yükle */
@@ -1019,5 +1169,6 @@ formTaslaginiAyarla();
 iletisimFormunuAyarla();
 haberleriYukle();
 kadroYukle();
+kupalariYukle();
 puanDurumunuYukle();
 puanDurumuAcKapatAyarla();

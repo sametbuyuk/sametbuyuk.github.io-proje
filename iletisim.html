@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/png" href="img/favicon.png" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;display=swap" />
         <link rel="stylesheet" href="css/style.css" />
         <link
             rel="stylesheet"
@@ -44,6 +45,9 @@
                         </li>
                         <li>
                             <a href="galeri.html"><i class="fas fa-images"></i>Galeri</a>
+                        </li>
+                        <li>
+                            <a href="kupalar.html"><i class="fas fa-trophy"></i>Kupalar</a>
                         </li>
                         <li>
                             <a href="iletisim.html"><i class="fas fa-address-book"></i>İletişim</a>
@@ -99,10 +103,28 @@
 
                                 <div class="row">
                                     <div class="col25">
+                                        <label for="konu">Konu</label>
+                                    </div>
+                                    <div class="col75">
+                                        <select id="konu" name="konu" required>
+                                            <option value="">Konu seçiniz</option>
+                                            <option value="Genel soru">Genel soru</option>
+                                            <option value="Haber ve kadro">Haber ve kadro</option>
+                                            <option value="Site önerisi">Site önerisi</option>
+                                            <option value="Hata bildirimi">Hata bildirimi</option>
+                                            <option value="Diğer">Diğer</option>
+                                        </select>
+                                        <span class="alan-hata" id="hata-konu" role="alert"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col25">
                                         <label for="mesaj">Mesaj</label>
                                     </div>
                                     <div class="col75">
-                                        <textarea name="mesaj" id="mesaj" rows="10" required minlength="10"></textarea>
+                                        <textarea name="mesaj" id="mesaj" rows="10" required minlength="10" maxlength="500" aria-describedby="mesaj-sayac"></textarea>
+                                        <span class="mesaj-sayac" id="mesaj-sayac">0 / 500</span>
                                         <span class="alan-hata" id="hata-mesaj" role="alert"></span>
                                     </div>
                                 </div>

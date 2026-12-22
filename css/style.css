@@ -12,18 +12,43 @@
     --renk-golge: rgba(20, 23, 28, 0.15);
     --yari-cerceve: 10px;
     --gecis: 0.3s ease;
+    --yazi-tipi: "Barlow", Arial, sans-serif;
 }
 
 html {
     scroll-behavior: smooth;
-    /* Kaydırma çubuğu alanını hep ayır: modal açılıp çubuk gizlenince sayfa sağa kaymasın */
-    scrollbar-gutter: stable;
+}
+/* Sayfanın ve açılan pencerelerin kaydırma çubuğu gizlenir, kaydırma çalışmaya devam eder */
+html,
+#haber-overlay,
+#haber-modal,
+#oyuncu-overlay,
+#oyuncu-modal,
+#galeri-overlay {
+    scrollbar-width: none;
+}
+/* Eski Safari sürümleri için */
+html::-webkit-scrollbar,
+#haber-overlay::-webkit-scrollbar,
+#haber-modal::-webkit-scrollbar,
+#oyuncu-overlay::-webkit-scrollbar,
+#oyuncu-modal::-webkit-scrollbar,
+#galeri-overlay::-webkit-scrollbar {
+    display: none;
 }
 body {
     margin: 0;
     padding: 0;
     background-color: var(--renk-arka);
-    font-family: monospace;
+    font-family: var(--yazi-tipi);
+    font-size: 15px;
+}
+/* Form elemanları yazı tipini kendiliğinden almaz */
+input,
+select,
+textarea,
+button {
+    font-family: inherit;
 }
 #social {
     background-color: var(--renk-kirmizi);
@@ -79,7 +104,6 @@ body {
     color: #f1f1f1;
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 4px;
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
     font-size: 15px;
     display: none;
 }
@@ -193,7 +217,7 @@ h5 {
 .iceriktext {
     margin: 4px 10px 8px;
     color: dimgray;
-    font-size: 13px;
+    font-size: 14px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -241,7 +265,6 @@ button.btndvm {
     box-shadow: 0 2px 8px 2px rgba(20, 23, 28, 0.08);
     color: #666;
     font-size: 15px;
-    font-family: Cambria, serif;
 }
 .haber-durum::before {
     content: "⏳";
@@ -305,7 +328,7 @@ button.btndvm {
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--renk-yazi);
 }
 .puan-tablosu th {
@@ -376,7 +399,6 @@ footer {
 .hkkmzdyz {
     margin-right: 15px;
     font-size: 15px;
-    font-family: Cambria;
     text-indent: 20px;
     color: #494949;
 }
@@ -474,6 +496,7 @@ label {
 }
 input[type="text"],
 input[type="email"],
+select,
 textarea {
     display: block;
     width: 100%;
@@ -485,6 +508,7 @@ textarea {
 }
 input[type="text"]:focus,
 input[type="email"]:focus,
+select:focus,
 textarea:focus {
     outline: none;
     border-color: #fab902;
@@ -492,6 +516,21 @@ textarea:focus {
 }
 textarea {
     resize: none;
+}
+select {
+    background-color: white;
+    cursor: pointer;
+}
+.mesaj-sayac {
+    display: block;
+    margin-top: 4px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--renk-yazi);
+}
+.mesaj-sayac.sayac-dolu {
+    color: var(--renk-kirmizi);
+    font-weight: 700;
 }
 input[type="submit"] {
     background-color: #4caf50;
@@ -513,6 +552,88 @@ h2 {
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     align-items: start;
+}
+/* Mevki filtresi: etiket ve seçim kutusu tek kırmızı kutunun içinde */
+.kadro-filtre {
+    grid-column: 1 / -1;
+    justify-self: start;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--renk-kirmizi);
+    border-bottom: 3px solid var(--renk-sari);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
+    color: white;
+    font-size: 14px;
+}
+.kadro-filtre label {
+    padding: 12px 14px 12px 16px;
+    font-weight: 700;
+}
+.kadro-filtre label i {
+    color: var(--renk-sari);
+}
+/* Ok işareti puan durumu başlığındakiyle aynı */
+.kadro-filtre::after {
+    content: "▼";
+    position: absolute;
+    right: 14px;
+    font-size: 11px;
+    color: var(--renk-sari);
+    pointer-events: none;
+}
+#mevki-secimi {
+    appearance: none;
+    width: 170px;
+    padding: 12px 36px 12px 14px;
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0 10px 0 0;
+    color: white;
+    font: inherit;
+    transition: background-color var(--gecis);
+}
+#mevki-secimi:hover,
+#mevki-secimi:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+}
+#mevki-secimi option {
+    background-color: white;
+    color: var(--renk-yazi);
+}
+/* Destekleyen tarayıcılarda açılan liste de site renklerinde görünür; diğerlerinde standart liste açılır */
+@supports (appearance: base-select) {
+    #mevki-secimi,
+    #mevki-secimi::picker(select) {
+        appearance: base-select;
+    }
+    #mevki-secimi::picker-icon {
+        display: none;
+    }
+    #mevki-secimi::picker(select) {
+        margin-top: 8px;
+        padding: 0;
+        border: none;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 8px 2px var(--renk-golge);
+    }
+    #mevki-secimi option {
+        padding: 10px 14px;
+        cursor: pointer;
+    }
+    #mevki-secimi option:checked {
+        color: var(--renk-kirmizi);
+        font-weight: 700;
+    }
+    #mevki-secimi option:hover,
+    #mevki-secimi option:focus {
+        background-color: var(--renk-kirmizi);
+        color: white;
+    }
 }
 .oyuncu {
     background-color: var(--renk-arka);
@@ -536,9 +657,113 @@ h2 {
     font-weight: 700;
     margin: 0.6rem 0 0.3rem 0;
     color: var(--renk-sari);
-    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
-        "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
     text-align: center;
+}
+
+/* Kupalar */
+.kupa-listesi {
+    display: grid;
+    gap: 20px;
+}
+.kupa {
+    display: flex;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
+    transition: box-shadow 0.3s;
+}
+.kupa:hover {
+    box-shadow: 0 4px 18px 4px rgba(20, 23, 28, 0.25);
+}
+.kupa-gorsel {
+    flex-shrink: 0;
+    width: 180px;
+    height: 240px;
+    margin: 0;
+    border-radius: 10px;
+    object-fit: cover;
+}
+/* Fotoğraf yerine kullanılan ikon kutusu */
+i.kupa-gorsel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--renk-kirmizi);
+    color: var(--renk-sari);
+    font-size: 70px;
+}
+.kupa-bilgi {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.kupa h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--renk-sari);
+    color: var(--renk-kirmizi);
+    font-size: 18px;
+    text-align: left;
+}
+.kupa-sayi {
+    font-size: 32px;
+}
+.kupa p {
+    margin: 10px 0 12px;
+    color: var(--renk-yazi);
+    font-size: 14px;
+}
+.kupa-yillar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+.kupa-yillar li {
+    padding: 4px 8px;
+    border-radius: 5px;
+    background-color: var(--renk-arka);
+    font-size: 12px;
+}
+/* Fotoğraf kaynağı yalnızca fotoğrafın üzerine gelince (telefonda dokununca) görünür */
+.kupa-foto {
+    position: relative;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    outline: none;
+}
+.kupa-foto img {
+    display: block;
+}
+.kupa-kaynak {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 12px;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--gecis);
+}
+.kupa-foto:hover .kupa-kaynak,
+.kupa-foto:focus-within .kupa-kaynak {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 /* ---------- Etkileşim durumları (hover, focus, sınıfla açılıp kapanma) ---------- */
@@ -779,7 +1004,6 @@ input[type="submit"]:focus {
 }
 .modal-paragraf {
     font-size: 15px;
-    font-family: Cambria, serif;
     color: #333;
     line-height: 1.7;
     margin: 0 0 12px;
@@ -937,7 +1161,6 @@ body.modal-aktif {
 }
 .oyuncu-modal-ozet {
     font-size: 14px;
-    font-family: Cambria, serif;
     color: #555;
     line-height: 1.6;
     margin: 0 20px 24px;
@@ -1188,6 +1411,17 @@ body.modal-aktif {
 
     .rsm {
         height: 180px;
+    }
+
+    /* Telefonda kupa fotoğrafı üstte ve ortada, bilgiler altında */
+    .kupa {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .kupa-foto,
+    i.kupa-gorsel {
+        align-self: center;
     }
 
     .kadro-listesi {
