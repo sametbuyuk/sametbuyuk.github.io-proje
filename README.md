@@ -13,7 +13,7 @@ Galatasaray taraftarları için hazırlanmış, çok sayfalı ve telefon/tablet/
 
 | Sayfa | Açıklama |
 |---|---|
-| `index.html` | Anasayfa. Haberler `data/haberler.json` dosyasından çekilip kart olarak listelenir; karta tıklayınca haberin tamamı arka planı bulanık bir pencerede (modal) açılır. |
+| `index.html` | Anasayfa. En üstteki kutuda Galatasaray'ın lig ve Avrupa'daki sıradaki maçı (tarih, Türkiye saati, kalan gün) ile son üç maçının sonucu gösterilir. Haberler `data/haberler.json` dosyasından çekilip kart olarak listelenir; karta tıklayınca haberin tamamı arka planı bulanık bir pencerede (modal) açılır. |
 | `kadromuz.html` | Takım kadrosu. 17 oyuncu `data/oyuncular.json` dosyasından çekilir ve açılır seçim kutusuyla mevkiye göre (Kaleci, Defans, Orta Saha, Forvet) filtrelenebilir; oyuncuya tıklayınca fotoğraf, ülke bayrağı, yaş, mevki, forma numarası ve kısa özet gösterilir. |
 | `galeri.html` | Fotoğraf galerisi. Görsele tıklayınca görsel, açıklamasıyla birlikte sayfanın üstünde bir pencerede (modal) büyük açılır. |
 | `kupalar.html` | Futbol takımının kazandığı kupalar. `data/kupalar.json` dosyasından çekilir; her kupa için fotoğrafı, sayısı, kısa açıklaması ve kazanıldığı yıllar gösterilir. |
@@ -29,9 +29,9 @@ Site masaüstü öncelikli yazılmıştır: temel stiller geniş ekran içindir,
 | Ekran | Genişlik | Medya sorgusu (`css/style.css`) | Değişenler |
 |---|---|---|---|
 | Masaüstü | 1101 px ve üzeri | Yok (temel stiller) | Menü ve puan durumu solda dikey sütunda, puan tablosu hep açık. Haberler 2, kadro 4, galeri 3 sütun. |
-| Küçük masaüstü | 951 – 1100 px | `@media (max-width: 1100px)` — satır 1196 | Kadro 3 sütuna iner (oyuncu kartları taşmasın diye). |
-| Tablet | 601 – 950 px | `@media (max-width: 950px)` — satır 1206 | Sol sütun kalkar, menü içeriğin üstünde yatay sıralanır. Puan durumu kapalı başlar, başlığa tıklayınca açılır. Haberler 2, kadro 3, galeri 2 sütun. Banner yüksekliği 150 px. |
-| Telefon | 600 px ve altı | `@media (max-width: 600px)` — satır 1327 | Menü hamburger butonuyla açılıp kapanır. Haberler tek, kadro ve galeri 2 sütun. Kupa kartlarında fotoğraf üste çıkar. İletişim formunda etiket ve alan alt alta. Haber penceresi ekranın ortasında açılır, uzun metin kutu içinde kaydırılır. Banner yüksekliği 110 px, üst çubuktaki arama kutusu daralır. |
+| Küçük masaüstü | 951 – 1100 px | `@media (max-width: 1100px)` — satır 1334 | Kadro 3 sütuna iner (oyuncu kartları taşmasın diye). |
+| Tablet | 601 – 950 px | `@media (max-width: 950px)` — satır 1344 | Sol sütun kalkar, menü içeriğin üstünde yatay sıralanır. Puan durumu kapalı başlar, başlığa tıklayınca açılır. Haberler 2, kadro 3, galeri 2 sütun. Banner yüksekliği 150 px. |
+| Telefon | 600 px ve altı | `@media (max-width: 600px)` — satır 1469 | Menü hamburger butonuyla açılıp kapanır, ikonlar yazıların üstünde durur. Haberler tek, kadro ve galeri 2 sütun. Maç kutusunun iki bölümü alt alta gelir. Kupa kartlarında fotoğraf üste çıkar. İletişim formunda etiket ve alan alt alta. Haber penceresi ekranın ortasında açılır, uzun metin kutu içinde kaydırılır. Banner yüksekliği 110 px, üst çubuktaki arama kutusu daralır. |
 
 Sayfalar 320 px ile 1920 px arasındaki 18 farklı genişlikte; normal hâlde, arama kutusu, puan tablosu ve mobil menü açıkken ayrı ayrı denenmiş, hiçbirinde yatay taşma olmadığı kontrol edilmiştir.
 
@@ -45,23 +45,23 @@ Satır numaraları teslim edilen sürüme göredir.
 |---|---|
 | En az 3 ayrı sayfa | 6 sayfa: `index.html`, `kadromuz.html`, `galeri.html`, `kupalar.html`, `tarihce.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada aynı `<nav>`, örn. `index.html` satır 37 |
-| Anlamsal etiketler | `header` (`index.html` 32), `nav` (37), `section` (36), `main` (70), `footer` (75); `article` → `tarihce.html` satır 70. Haber, oyuncu ve kupa kartları da `article` olarak oluşturulur (`js/main.js` 619, 231 ve 917) |
+| Anlamsal etiketler | `header` (`index.html` 32), `nav` (37), `section` (36), `main` (70), `footer` (78); `article` → `tarihce.html` satır 70. Haber, oyuncu ve kupa kartları da `article` olarak oluşturulur (`js/main.js` 619, 231 ve 917) |
 | `meta viewport` | Tüm sayfalarda satır 5 |
 | Doğrulama nitelikleri olan form | `iletisim.html`: ad `required minlength="2"` (79), soyad `required minlength="2"` (89), e-posta `type="email" required` (99), konu `select required` (109), mesaj `required minlength="10" maxlength="500"` (126) |
-| Görsellerde anlamlı `alt` | `galeri.html` 69–84; JS ile oluşturulan görsellerde: oyuncu fotoğrafı (`js/main.js` 240), haber görseli (626), bayrak (391), kupa fotoğrafı (925), takım logosu (1093) |
+| Görsellerde anlamlı `alt` | `galeri.html` 69–84; JS ile oluşturulan görsellerde: oyuncu fotoğrafı (`js/main.js` 240), haber görseli (626), bayrak (391), kupa fotoğrafı (925), takım logosu (1064) |
 
 ### CSS (`css/style.css`)
 
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | Tüm sayfalar yalnızca `css/style.css` dosyasını kullanır |
-| Flexbox | `#social` 63, `section` 146, `.icerik` 191, `.puan` 282 |
-| CSS Grid | `.haber-listesi` 183, `.galeri-listesi` 421, `.kupa-listesi` 664, `.kadro-listesi` 550 |
-| En az iki kırılma noktası | Küçük masaüstü `@media (max-width: 1100px)` 1196, tablet `@media (max-width: 950px)` 1206, telefon `@media (max-width: 600px)` 1327 |
-| Mobilde açılıp kapanan menü | `#hamburger` 1173, `#nav-menu.nav-acik` 1378 (JS: `hamburgerMenusunuAyarla()` `js/main.js` 197) |
+| Flexbox | `#social` 63, `section` 146, `.icerik` 197, `.puan` 288 |
+| CSS Grid | `.haber-listesi` 189, `.galeri-listesi` 427, `.kupa-listesi` 670, `.mac-kutusu` 776, `.kadro-listesi` 556 |
+| En az iki kırılma noktası | Küçük masaüstü `@media (max-width: 1100px)` 1334, tablet `@media (max-width: 950px)` 1344, telefon `@media (max-width: 600px)` 1469 |
+| Mobilde açılıp kapanan menü | `#hamburger` 1292, `#nav-menu.nav-acik` 1520 (JS: `hamburgerMenusunuAyarla()` `js/main.js` 197) |
 | CSS değişkenleri (`:root`) | 6 |
-| Geçiş / animasyon | `nav li a` transition 169, `.icerik` 196, modal geçişleri 940 ve 954, `@keyframes belir` 788 |
-| `:hover` ve `:focus` | `nav li a:hover` 171, `input:focus` / `select:focus` / `textarea:focus` 509–512, `#modal-kapat:hover, :focus` 978–979, `.arama-satir:hover, :focus` 881–882 |
+| Geçiş / animasyon | `nav li a` transition 169, `.icerik` 202, modal geçişleri 1059 ve 1073, `@keyframes belir` 907, menü ikonunun çarpıya dönmesi 1323 |
+| `:hover` ve `:focus` | `nav li a:hover` 177, `input:focus` / `select:focus` / `textarea:focus` 515–518, `#modal-kapat:hover, :focus` 1097–1098, `.arama-satir:hover, :focus` 1000–1001 |
 
 ### JavaScript — DOM ve olaylar (`js/main.js`)
 
@@ -69,17 +69,17 @@ Satır numaraları teslim edilen sürüme göredir.
 |---|---|
 | Harici `.js`, satır içi olay yok | Tüm sayfalar `<script src="js/main.js" defer>` kullanır; HTML dosyalarında `onclick` vb. yoktur |
 | `addEventListener` ile en az 3 farklı olay | `click` 12, `input` 171, `change` 296, `keydown` 186, `blur` 549, `submit` 560, `transitionend` 476; galeri görsellerinde `click` + `preventDefault` 904 |
-| JSON verisinden `createElement` ile dinamik oluşturma | Haber kartları `haberKartlariniGoster()` 612, oyuncu kartları `oyuncuKartlariniGoster()` 219, kupa kartları `kupaKartlariniGoster()` 912, puan tablosu `puanTablosunuGoster()` 1061, galeri modalı `galeriModalOlustur()` 827 |
+| JSON verisinden `createElement` ile dinamik oluşturma | Haber kartları `haberKartlariniGoster()` 612, oyuncu kartları `oyuncuKartlariniGoster()` 219, kupa kartları `kupaKartlariniGoster()` 912, maç kutusu `siradakiMaciGoster()` 1226 ve `sonMaclariGoster()` 1274, puan tablosu `puanTablosunuGoster()` 1076, galeri modalı `galeriModalOlustur()` 827 |
 | Arama / filtreleme | `aramaYap()` 52 (haber başlık/metni ve oyuncu ad/mevkisinde arar), mevki filtresi `kadroFiltresiniOlustur()` 274, `aramaFilteresiniAyarla()` 167 |
-| `classList` ile görünüm değiştirme | Arama kutusu 13, mobil menü 203, form alanı geçerli/geçersiz 497–499, modal açma 461, puan durumu aç/kapat (tablet/telefon) `puanDurumuAcKapatAyarla()` 1152 |
+| `classList` ile görünüm değiştirme | Arama kutusu 13, mobil menü 203, form alanı geçerli/geçersiz 497–499, modal açma 461, puan durumu aç/kapat (tablet/telefon) `puanDurumuAcKapatAyarla()` 1160 |
 
 ### JavaScript — veri
 
 | Gereksinim | Satır |
 |---|---|
-| `fetch` ve `async/await` | `kadroYukle()` 304, `haberleriYukle()` 660, `kupalariYukle()` 980, `puanDurumunuYukle()` 1121 |
-| Yükleniyor durumu | `index.html` 71 (haberler), `kadromuz.html` 68 (kadro), `kupalar.html` 68 (kupalar), her sayfada puan tablosu (örn. `index.html` 66) |
-| Hata durumu | `catch` blokları: `js/main.js` 322 (kadro), 679 (haberler), 991 (kupalar), 1140 (puan durumu); mesajlar ekranda gösterilir |
+| `fetch` ve `async/await` | `kadroYukle()` 304, `haberleriYukle()` 660, `kupalariYukle()` 980, `puanDurumunuYukle()` 1129, `maclariYukle()` 1323 |
+| Yükleniyor durumu | `index.html` 74 (haberler) ve 72 (maçlar), `kadromuz.html` 68 (kadro), `kupalar.html` 68 (kupalar), her sayfada puan tablosu (örn. `index.html` 66) |
+| Hata durumu | `catch` blokları: `js/main.js` 322 (kadro), 679 (haberler), 991 (kupalar), 1148 (puan durumu), 1347 (maçlar); mesajlar ekranda gösterilir |
 | `localStorage` | İletişim formu taslağı: `formTaslaginiAyarla()` 1000 — okuma 1008, kaydetme 1033; başarılı gönderimde silinir 587 |
 
 ### JavaScript — form
@@ -109,12 +109,13 @@ Satır numaraları teslim edilen sürüme göredir.
 
 | Kaynak | Adres | Nerede kullanılıyor |
 |---|---|---|
-| ESPN herkese açık API (anahtarsız, ücretsiz) | `https://site.web.api.espn.com/apis/v2/sports/soccer/tur.1/standings` | Her sayfadaki Süper Lig puan durumu tablosu — `js/main.js`, `puanDurumunuYukle()` (satır 1121) |
+| ESPN herkese açık API (anahtarsız, ücretsiz) | `https://site.web.api.espn.com/apis/v2/sports/soccer/tur.1/standings` | Her sayfadaki Süper Lig puan durumu tablosu — `js/main.js`, `puanDurumunuYukle()` (satır 1129) |
+| ESPN herkese açık API (anahtarsız, ücretsiz) | `https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/teams/432/schedule` (oynanacak maçlar için `?fixture=true`) | Anasayfadaki maç kutusu — `maclariYukle()` (satır 1323). ESPN Türkiye Kupası maçlarını vermediği için kutuda yalnızca lig ve Avrupa maçları vardır. |
 | Yerel JSON | `data/haberler.json` | Anasayfa haberleri ve arama — `haberleriYukle()` (satır 660) |
 | Yerel JSON | `data/oyuncular.json` | Kadro sayfası ve arama — `kadroYukle()` (satır 304) |
 | Yerel JSON | `data/kupalar.json` | Kupalar sayfası — `kupalariYukle()` (satır 980). Kaynak: Süper Lig şampiyonlukları TFF'nin [şampiyonluk listesinden](http://www.tff.org/default.aspx?pageID=545), diğer kupaların yılları Türkçe Vikipedi'nin "Galatasaray (futbol takımı)" maddesinden alınmıştır. |
 
-ESPN API'si anahtar istemediği için depoda gizli bilgi yoktur. Bu adres ESPN tarafından resmî olarak belgelenmiş bir API değildir; yanıt vermezse tabloda "Puan durumu şu an yüklenemiyor." mesajı gösterilir ve sitenin geri kalanı çalışmaya devam eder.
+ESPN API'si anahtar istemediği için depoda gizli bilgi yoktur. Bu adresler ESPN tarafından resmî olarak belgelenmiş bir API değildir; yanıt vermezse tabloda "Puan durumu şu an yüklenemiyor.", maç kutusunda "Maç bilgileri şu an yüklenemiyor." mesajı gösterilir ve sitenin geri kalanı çalışmaya devam eder.
 
 ### Kupa fotoğraflarının kaynakları
 
@@ -157,6 +158,8 @@ Projede Claude (Anthropic) yapay zekâ aracından aşağıdaki kısımlarda yara
 - **Puan durumu bölümü:** Anahtarsız bir Süper Lig API'sinin araştırılıp bulunması (ESPN), `puanDurumunuYukle()` / `puanTablosunuGoster()` / `puanDurumuAcKapatAyarla()` fonksiyonları, tablonun CSS tasarımı ve tablet/telefonda açılıp kapanması konusunda fikir alındı.
 - **Kadro filtresi ve form eklemeleri:** Kadromuz sayfasındaki mevki filtresi (`kadroFiltresiniOlustur()`, `gruptakiOyuncular()` ve `oyuncular.json` dosyasındaki `grup` alanı) ile iletişim formundaki konu alanı ve karakter sayacının (`mesajSayaciniGuncelle()`) kodu ve CSS'i.
 - **Kupalar sayfası:** Kupa bilgilerinin araştırılıp `data/kupalar.json` dosyasının hazırlanması, Başbakanlık Kupası dışındaki özgür lisanslı kupa fotoğraflarının bulunması.
+- **Maç kutusu:** Anasayfadaki sıradaki maç / son maçlar kutusunun API adresinin bulunması, kodu (`maclariYukle()` ve yardımcı fonksiyonları) ve CSS'i.
+- **Mobil menü:** Telefondaki menü çubuğunun yeni tasarımı (çarpıya dönen ikon, ikonlu menü) ve menüde açık sayfanın işaretlenmesi.
 - **Hata ayıklama:** Modal açılınca sayfanın sağa kayması, tüm sayfaların farklı ekran genişliklerinde taşma kontrolü, kapalı modalda ESC'ye basıldıktan sonra modalın yeniden açılmaması, tarayıcı önbelleği yüzünden eski verinin görünmesi ve aramanın yalnızca bazı sayfalarda çalışması sorunlarının bulunup çözüm önerilmesi.
 - **Gözden geçirme:** Rapor gereksinimleriyle karşılaştırma ve kullanılmayan kod ve CSS'in temizlenmesi.
 
