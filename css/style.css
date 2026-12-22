@@ -168,6 +168,12 @@ nav li a {
     display: block;
     transition: all ease 0.5s;
 }
+/* Açık olan sayfa menüde işaretli görünür */
+nav li a[aria-current="page"] {
+    color: var(--renk-kirmizi);
+    font-weight: 600;
+    box-shadow: inset 4px 0 0 var(--renk-sari);
+}
 nav li a:hover {
     color: white;
     background-color: var(--renk-kirmizi);
@@ -766,6 +772,119 @@ i.kupa-gorsel {
     pointer-events: auto;
 }
 
+/* ---------- Anasayfa maç kutusu: sıradaki maç ve son maçlar ---------- */
+.mac-kutusu {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    min-height: 170px;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px 2px var(--renk-golge);
+}
+.mac-durum {
+    grid-column: 1 / -1;
+    align-self: center;
+    margin: 0;
+    color: var(--renk-yazi);
+    text-align: center;
+}
+.mac-hata {
+    color: #a00;
+}
+.mac-kutusu h2 {
+    height: auto;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--renk-sari);
+    color: var(--renk-kirmizi);
+    font-size: 15px;
+    text-align: left;
+}
+.mac-karsilasma {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+.mac-takim {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+/* Uzun takım adı taşmasın, "…" ile kısalsın */
+.mac-ad {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.mac-zaman {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--renk-yazi);
+    font-size: 13px;
+}
+.mac-zaman strong {
+    color: var(--renk-kirmizi);
+    font-size: 22px;
+}
+.mac-bilgi {
+    margin: 10px 0 0;
+    color: var(--renk-yazi);
+    font-size: 13px;
+    text-align: center;
+}
+.mac-sonlar ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.mac-sonlar li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+.mac-sonlar strong {
+    text-align: center;
+    white-space: nowrap;
+}
+.mac-son-takim {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
+.mac-son-takim img {
+    flex-shrink: 0;
+}
+/* Deplasman takımında logo skorun yanına, yani adın soluna gelir */
+.mac-sonlar strong + .mac-son-takim {
+    flex-direction: row-reverse;
+}
+.mac-sonuc {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+}
+.mac-galibiyet { background-color: #2e7d32; }
+.mac-beraberlik { background-color: #777; }
+.mac-maglubiyet { background-color: var(--renk-kirmizi); }
+
 /* ---------- Etkileşim durumları (hover, focus, sınıfla açılıp kapanma) ---------- */
 #social > a:hover,
 #arama-btn:hover {
@@ -1173,23 +1292,42 @@ body.modal-aktif {
 #hamburger {
     display: none;
     width: 100%;
-    padding: 12px 16px;
+    padding: 11px 12px;
     background-color: var(--renk-kirmizi);
     color: #fff;
     border: none;
+    border-bottom: 3px solid transparent;
     font-size: 15px;
-    font-family: inherit;
+    font-weight: 600;
     cursor: pointer;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 12px;
+    transition: border-color var(--gecis);
 }
-#hamburger span {
-    display: block;
+/* Alt alta üç çizgi; menü açılınca çarpıya döner */
+.hamburger-ikon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.hamburger-ikon span {
     width: 22px;
     height: 2px;
     background-color: #fff;
     border-radius: 2px;
+    transition: transform var(--gecis), opacity var(--gecis);
+}
+#hamburger[aria-expanded="true"] {
+    border-bottom-color: var(--renk-sari);
+}
+#hamburger[aria-expanded="true"] .hamburger-ikon span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+#hamburger[aria-expanded="true"] .hamburger-ikon span:nth-child(2) {
+    opacity: 0;
+}
+#hamburger[aria-expanded="true"] .hamburger-ikon span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Küçük masaüstü: 4 kadro kartı içerik alanına sığmıyor, 3 sütuna düşür */
@@ -1239,6 +1377,10 @@ body.modal-aktif {
         border-bottom: none;
         border-right: 1px solid rgba(0,0,0,0.1);
         justify-content: center;
+    }
+    /* Menü burada sarı olduğu için açık sayfanın çizgisi kırmızı ve altta */
+    #nav-menu li a[aria-current="page"] {
+        box-shadow: inset 0 -4px 0 var(--renk-kirmizi);
     }
 
     /* Tablet ve telefonda puan durumu kapalı başlar; yalnızca başlık satırı görünür, tıklayınca açılır */
@@ -1385,18 +1527,32 @@ body.modal-aktif {
         border-bottom: 1px solid #ddd;
     }
 
+    /* İkon üstte, yazı altta */
     #nav-menu li a {
-        height: 44px;
-        line-height: 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        height: 66px;
+        line-height: 1;
         font-size: 13px;
         padding: 0 8px;
-        text-align: center;
+        border-right: 1px solid #ddd;
+    }
+    #nav-menu li:nth-child(3n) a {
         border-right: none;
-        justify-content: center;
+    }
+    #nav-menu li a[aria-current="page"] {
+        box-shadow: inset 0 -3px 0 var(--renk-sari);
     }
 
     #nav-menu li a i {
-        display: none;
+        margin-right: 0;
+        color: var(--renk-kirmizi);
+        font-size: 18px;
+    }
+    #nav-menu li a:hover i {
+        color: inherit;
     }
 
     main {
@@ -1411,6 +1567,24 @@ body.modal-aktif {
 
     .rsm {
         height: 180px;
+    }
+
+    /* Telefonda maç kutusunun iki bölümü alt alta gelir; son maçlar logo ve skorla yan yana dizilir */
+    .mac-kutusu {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+    }
+    .mac-sonlar ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .mac-sonlar li {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+    }
+    .mac-sonlar .mac-ad {
+        display: none;
     }
 
     /* Telefonda kupa fotoğrafı üstte ve ortada, bilgiler altında */

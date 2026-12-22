@@ -1051,7 +1051,22 @@ const TAKIM_ADLARI = {
     "Genclerbirligi": "Gençlerbirliği",
     "Eyupspor": "Eyüpspor",
     "Amed SFK": "Amedspor",
+    "AEK Athens": "AEK",
 };
+
+function takimAdiniBul(takim) {
+    return TAKIM_ADLARI[takim.displayName] || takim.shortDisplayName || takim.displayName;
+}
+
+function takimLogosuOlustur(takim, boyut) {
+    const logo = document.createElement("img");
+    logo.src = takim.logos[0].href;
+    logo.alt = takimAdiniBul(takim) + " logosu";
+    logo.width = boyut;
+    logo.height = boyut;
+    logo.loading = "lazy";
+    return logo;
+}
 
 function istatistikDegeri(istatistikler, ad) {
     const bulunan = istatistikler.find(function (s) { return s.name === ad; });
@@ -1077,7 +1092,6 @@ function puanTablosunuGoster(kutu, siralama) {
     const tbody = document.createElement("tbody");
     siralama.forEach(function (kayit) {
         const takim = kayit.team;
-        const takimAdi = TAKIM_ADLARI[takim.displayName] || takim.shortDisplayName || takim.displayName;
         const satir = document.createElement("tr");
         if (takim.id === GALATASARAY_ESPN_ID) satir.classList.add("puan-gs");
 
@@ -1088,16 +1102,10 @@ function puanTablosunuGoster(kutu, siralama) {
         const takimHucre = document.createElement("td");
         takimHucre.className = "puan-takim";
         if (takim.logos && takim.logos.length > 0) {
-            const logo = document.createElement("img");
-            logo.src = takim.logos[0].href;
-            logo.alt = takimAdi + " logosu";
-            logo.width = 16;
-            logo.height = 16;
-            logo.loading = "lazy";
-            takimHucre.appendChild(logo);
+            takimHucre.appendChild(takimLogosuOlustur(takim, 16));
         }
         const ad = document.createElement("span");
-        ad.textContent = takimAdi;
+        ad.textContent = takimAdiniBul(takim);
         takimHucre.appendChild(ad);
         satir.appendChild(takimHucre);
 
@@ -1160,6 +1168,191 @@ function puanDurumuAcKapatAyarla() {
     });
 }
 
+/* ---------- Anasayfa: sıradaki maç ve son maçlar (ESPN, anahtar gerektirmez) ---------- */
+const MAC_API_ADRESI = "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/teams/" + GALATASARAY_ESPN_ID + "/schedule";
+const TURKIYE_SAATI = "Europe/Istanbul";
+
+const LIG_ADLARI = {
+    "Turkish Super Lig": "Süper Lig",
+    "UEFA Champions League": "Şampiyonlar Ligi",
+    "UEFA Champions League Qualifying": "Şampiyonlar Ligi Elemeleri",
+    "UEFA Europa League": "Avrupa Ligi",
+    "UEFA Conference League": "Konferans Ligi",
+};
+
+/* Bugün ile maç günü arasındaki farkı takvim gününe göre hesaplar */
+function kalanGunYazisi(macTarihi) {
+    /* "sv-SE" tarihi 2027-01-15 biçiminde verir; saat atıldığı için yalnızca günler karşılaştırılır */
+    const bugun = new Date(new Date().toLocaleDateString("sv-SE", { timeZone: TURKIYE_SAATI }));
+    const macGunu = new Date(macTarihi.toLocaleDateString("sv-SE", { timeZone: TURKIYE_SAATI }));
+    const fark = Math.round((macGunu - bugun) / (1000 * 60 * 60 * 24));
+
+    if (fark <= 0) return "Bugün";
+    if (fark === 1) return "Yarın";
+    return fark + " gün kaldı";
+}
+
+/* Maçın ev sahibi ve deplasman takımını ayırır */
+function macTakimlari(mac) {
+    const takimlar = mac.competitions[0].competitors;
+    return {
+        ev: takimlar.find(function (t) { return t.homeAway === "home"; }),
+        deplasman: takimlar.find(function (t) { return t.homeAway === "away"; }),
+    };
+}
+
+function macBolumuOlustur(sinif, baslikYazisi) {
+    const bolum = document.createElement("div");
+    bolum.className = sinif;
+    const baslik = document.createElement("h2");
+    baslik.textContent = baslikYazisi;
+    bolum.appendChild(baslik);
+    return bolum;
+}
+
+function macTakimiOlustur(takim) {
+    const kutu = document.createElement("div");
+    kutu.className = "mac-takim";
+    if (takim.logos && takim.logos.length > 0) {
+        kutu.appendChild(takimLogosuOlustur(takim, 44));
+    }
+    const ad = document.createElement("span");
+    ad.className = "mac-ad";
+    ad.textContent = takimAdiniBul(takim);
+    kutu.appendChild(ad);
+    return kutu;
+}
+
+function siradakiMaciGoster(kutu, mac) {
+    const bolum = macBolumuOlustur("mac-siradaki", "Lig ve Avrupa'da Sıradaki Maç");
+    kutu.appendChild(bolum);
+
+    const bilgi = document.createElement("p");
+    bilgi.className = "mac-bilgi";
+
+    /* Sezon arasında programda maç olmayabilir */
+    if (!mac) {
+        bilgi.textContent = "Açıklanmış maç bulunmuyor.";
+        bolum.appendChild(bilgi);
+        return;
+    }
+
+    const tarih = new Date(mac.date);
+    const takimlar = macTakimlari(mac);
+
+    const gun = document.createElement("span");
+    gun.textContent = tarih.toLocaleDateString("tr-TR", { day: "numeric", month: "long", timeZone: TURKIYE_SAATI });
+
+    /* Saati kesinleşmeyen maçlarda ESPN geçici bir saat gönderir, o saat gösterilmez */
+    const saat = document.createElement("strong");
+    saat.textContent = mac.timeValid
+        ? tarih.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: TURKIYE_SAATI })
+        : "–";
+
+    const orta = document.createElement("div");
+    orta.className = "mac-zaman";
+    orta.append(gun, saat);
+
+    const satir = document.createElement("div");
+    satir.className = "mac-karsilasma";
+    satir.append(macTakimiOlustur(takimlar.ev.team), orta, macTakimiOlustur(takimlar.deplasman.team));
+    bolum.appendChild(satir);
+
+    const lig = LIG_ADLARI[mac.league.name] || mac.league.name;
+    bilgi.textContent = lig + " · " + kalanGunYazisi(tarih) + (mac.timeValid ? "" : " · Saat belli değil");
+    bolum.appendChild(bilgi);
+}
+
+/* Sonucu Galatasaray'a göre verir: galibiyet, beraberlik, mağlubiyet */
+function macSonucu(takimlar) {
+    const kazanan = [takimlar.ev, takimlar.deplasman].find(function (t) { return t.winner; });
+    if (!kazanan) return { harf: "B", ad: "Beraberlik", sinif: "mac-beraberlik" };
+    if (kazanan.team.id === GALATASARAY_ESPN_ID) return { harf: "G", ad: "Galibiyet", sinif: "mac-galibiyet" };
+    return { harf: "M", ad: "Mağlubiyet", sinif: "mac-maglubiyet" };
+}
+
+function sonMaclariGoster(kutu, maclar) {
+    const bolum = macBolumuOlustur("mac-sonlar", "Son Lig ve Avrupa Maçları");
+    const liste = document.createElement("ul");
+
+    maclar.forEach(function (mac) {
+        const takimlar = macTakimlari(mac);
+        const sonuc = macSonucu(takimlar);
+        const satir = document.createElement("li");
+
+        const rozet = document.createElement("span");
+        rozet.className = "mac-sonuc";
+        rozet.classList.add(sonuc.sinif);
+        rozet.textContent = sonuc.harf;
+        rozet.title = sonuc.ad;
+
+        const skor = document.createElement("strong");
+        skor.textContent = takimlar.ev.score.displayValue + "-" + takimlar.deplasman.score.displayValue;
+
+        satir.append(rozet, sonMacTakimi(takimlar.ev.team), skor, sonMacTakimi(takimlar.deplasman.team));
+        liste.appendChild(satir);
+    });
+
+    bolum.appendChild(liste);
+    kutu.appendChild(bolum);
+}
+
+function sonMacTakimi(takim) {
+    const kutu = document.createElement("span");
+    kutu.className = "mac-son-takim";
+    const ad = document.createElement("span");
+    ad.className = "mac-ad";
+    ad.textContent = takimAdiniBul(takim);
+    kutu.appendChild(ad);
+    if (takim.logos && takim.logos.length > 0) {
+        kutu.appendChild(takimLogosuOlustur(takim, 18));
+    }
+    return kutu;
+}
+
+async function maclariGetir(adres) {
+    const yanit = await fetch(adres);
+    if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+    const veri = await yanit.json();
+    /* Hazırlık maçları gösterilmez */
+    return (veri.events || []).filter(function (mac) {
+        return mac.league.name !== "Club Friendly";
+    });
+}
+
+async function maclariYukle() {
+    const kutu = document.getElementById("mac-kutusu");
+    const durum = document.getElementById("mac-durum");
+    if (!kutu) return;
+
+    try {
+        /* Oynanan ve oynanacak maçlar iki ayrı adreste; ikisi aynı anda istenir */
+        const [oynananlar, oynanacaklar] = await Promise.all([
+            maclariGetir(MAC_API_ADRESI),
+            maclariGetir(MAC_API_ADRESI + "?fixture=true"),
+        ]);
+
+        const siradaki = oynanacaklar.find(function (mac) {
+            return mac.competitions[0].status.type.state === "pre";
+        });
+        const sonUcMac = oynananlar.filter(function (mac) {
+            return mac.competitions[0].status.type.completed;
+        }).slice(0, 3);
+
+        /* Önce ayrı bir parçada hazırlanır; veri eksikse yarım kutu görünmez */
+        const parca = document.createDocumentFragment();
+        siradakiMaciGoster(parca, siradaki);
+        if (sonUcMac.length > 0) sonMaclariGoster(parca, sonUcMac);
+        kutu.replaceChildren(parca);
+    } catch (hata) {
+        durum.textContent = "Maç bilgileri şu an yüklenemiyor.";
+        durum.classList.add("mac-hata");
+        console.error("Maçlar yüklenemedi:", hata);
+    } finally {
+        kutu.setAttribute("aria-busy", "false");
+    }
+}
+
 /* ---------- Başlat ---------- */
 aramaKutusunuAyarla();
 aramaFilteresiniAyarla();
@@ -1170,5 +1363,6 @@ iletisimFormunuAyarla();
 haberleriYukle();
 kadroYukle();
 kupalariYukle();
+maclariYukle();
 puanDurumunuYukle();
 puanDurumuAcKapatAyarla();

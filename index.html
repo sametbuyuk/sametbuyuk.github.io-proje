@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/png" href="img/favicon.png" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;display=swap" />
-        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/style.css?v=3" />
         <link
             rel="stylesheet"
             href="https://use.fontawesome.com/releases/v5.0.13/css/all.css"
@@ -13,7 +13,7 @@
             crossorigin="anonymous"
         />
         <title>Anasayfa | Galatasaray</title>
-        <script src="js/main.js" defer></script>
+        <script src="js/main.js?v=3" defer></script>
     </head>
 
     <body>
@@ -36,11 +36,11 @@
             <section>
                 <nav>
                     <button id="hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-menu">
-                        <span></span><span></span><span></span>
+                        <span class="hamburger-ikon"><span></span><span></span><span></span></span>Menü
                     </button>
                     <ul id="nav-menu">
                         <li>
-                            <a href="index.html"><i class="fas fa-home"></i>Anasayfa</a>
+                            <a href="index.html" aria-current="page"><i class="fas fa-home"></i>Anasayfa</a>
                         </li>
                         <li>
                             <a href="kadromuz.html"><i class="fas fa-users"></i>Kadromuz</a>
@@ -68,6 +68,9 @@
                 </nav>
 
                 <main class="haber-listesi" id="haber-listesi" aria-live="polite" aria-busy="true">
+                    <div class="mac-kutusu" id="mac-kutusu" aria-busy="true">
+                        <p class="mac-durum" id="mac-durum">Maçlar yükleniyor…</p>
+                    </div>
                     <p class="haber-durum" id="haber-durum">Haberler yükleniyor, lütfen bekleyin…</p>
                 </main>
                 <a class="topbtn" href="#"><i class="fas fa-arrow-up"></i></a>
