@@ -1,0 +1,62 @@
+{
+  "kupalar": [
+    {
+      "id": 1,
+      "ad": "Süper Lig",
+      "aciklama": "1959'dan beri düzenlenen ligin en çok şampiyon olan takımı.",
+      "yillar": ["1961-62", "1962-63", "1968-69", "1970-71", "1971-72", "1972-73", "1986-87", "1987-88", "1992-93", "1993-94", "1996-97", "1997-98", "1998-99", "1999-00", "2001-02", "2005-06", "2007-08", "2011-12", "2012-13", "2014-15", "2017-18", "2018-19", "2022-23", "2023-24", "2024-25", "2025-26"],
+      "foto": "img/kupalar/super-lig.jpg",
+      "altMetin": "2018-19 sezonunda Galatasaray'ın kazandığı Süper Lig kupası",
+      "fotoKaynak": "Olmamisbadem, CC BY-SA 4.0",
+      "fotoAdres": "https://commons.wikimedia.org/wiki/File:Spor_Toto_S%C3%BCper_Lig_2018-2019_Sezonu_Kupas%C4%B1.jpg"
+    },
+    {
+      "id": 2,
+      "ad": "Türkiye Kupası",
+      "aciklama": "İlk kez 1962-63 sezonunda düzenlenen kupayı en çok kazanan takım.",
+      "yillar": ["1963", "1964", "1965", "1966", "1973", "1976", "1982", "1985", "1991", "1993", "1996", "1999", "2000", "2005", "2014", "2015", "2016", "2019", "2025"],
+      "foto": "img/kupalar/turkiye-kupasi.jpg",
+      "altMetin": "2018-19 sezonunda Galatasaray'ın kazandığı Türkiye Kupası",
+      "fotoKaynak": "Olmamisbadem, CC BY-SA 4.0",
+      "fotoAdres": "https://commons.wikimedia.org/wiki/File:Ziraat_T%C3%BCrkiye_Kupas%C4%B1_2018-2019.jpg"
+    },
+    {
+      "id": 3,
+      "ad": "Süper Kupa",
+      "aciklama": "Cumhurbaşkanlığı ve Devlet Başkanlığı Kupası adlarıyla kazanılanlar dahildir.",
+      "yillar": ["1966", "1969", "1972", "1982", "1987", "1988", "1991", "1993", "1996", "1997", "2008", "2012", "2013", "2015", "2016", "2019", "2023"],
+      "foto": "img/kupalar/super-kupa.jpg",
+      "altMetin": "2019 Süper Kupa'yı tutan iki Galatasaraylı futbolcu",
+      "fotoKaynak": "l3o_ (Flickr), CC BY-NC-SA 2.0",
+      "fotoAdres": "https://www.flickr.com/photos/134803508@N03/48497297821"
+    },
+    {
+      "id": 4,
+      "ad": "UEFA Kupası",
+      "aciklama": "Kopenhag'daki finalde Arsenal penaltı atışlarıyla geçildi. Bir Türk kulübünün kazandığı ilk Avrupa kupası.",
+      "yillar": ["1999-00"],
+      "foto": "img/kupalar/uefa-kupasi.jpg",
+      "altMetin": "Sergilenen UEFA Kupası",
+      "fotoKaynak": "Jrmallpo RZIMTao, CC BY-SA 4.0",
+      "fotoAdres": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4_Times_Square_mall_void_exhibition_Juventus_Football_Club_September_2021_SS2_005.jpg"
+    },
+    {
+      "id": 5,
+      "ad": "UEFA Süper Kupa",
+      "aciklama": "Monako'da Real Madrid 2-1 mağlup edildi.",
+      "yillar": ["2000"],
+      "foto": "img/kupalar/uefa-super-kupa.jpg",
+      "altMetin": "Saha kenarında duran UEFA Süper Kupa",
+      "fotoKaynak": "Bandideux, CC BY-SA 3.0",
+      "fotoAdres": "https://commons.wikimedia.org/wiki/File:2015_UEFA_Super_Cup_54_(cropped).jpg"
+    },
+    {
+      "id": 6,
+      "ad": "Başbakanlık Kupası",
+      "aciklama": "1998'den beri düzenlenmeyen ulusal kupa. Görsel temsilidir.",
+      "yillar": ["1975", "1979", "1986", "1990", "1995"],
+      "foto": "img/kupalar/basbakanlik-kupasi.jpg",
+      "altMetin": "Başbakanlık Kupası'nı temsilen kırmızı kaideli, altın renkli eski bir kupa"
+    }
+  ]
+}
